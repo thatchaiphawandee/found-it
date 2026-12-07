@@ -1,26 +1,82 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-kanit), sans-serif;
+  --color-surface: var(--surface);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Not inline: utilities then read these as CSS variables, so dark mode below can remap them. */
+@theme {
+  /* Suankularb Wittayalai Thonburi colours: pink #FF8FAB and blue #78A3D4.
+     Those two are too light for white text, so buttons and links use deeper shades
+     of the same hues; the light ones are for grounds and bands. All pass 4.5:1. */
+  --color-brand: #be185d;
+  --color-brand-hover: #9d174d;
+  --color-accent: #33588e;
+  --color-school-pink: #ff8fab;
+  --color-school-blue: #78a3d4;
+  --color-pink-50: #fff1f4;
+  --color-pink-100: #ffe1e9;
+  --color-pink-200: #ffc4d3;
+  /* The sky scale is rebuilt on the school blue, so every info tint follows it. */
+  --color-sky-50: #f2f6fc;
+  --color-sky-100: #e2ebf7;
+  --color-sky-200: #c6d7ef;
+  --color-sky-300: #a1bee3;
+  --color-sky-400: #78a3d4;
+  --color-sky-500: #5686c4;
+  --color-sky-600: #3f6dad;
+  --color-sky-700: #33588e;
+  --color-sky-800: #2c4a74;
+  --color-sky-900: #273f5f;
+  --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Dark mode: the theme script in layout.tsx sets <html data-theme> from the
+   user's choice (light / dark / follow device) before first paint. Tailwind
+   colours are CSS variables, so remapping the palette here flips every page
+   without dark: classes in components. Grounds come from the allowed dark set. */
+:root { --surface: #ffffff; color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --surface: #1f1f1f;
+  --color-slate-50: #181818;  --color-slate-100: #272727; --color-slate-200: #313131;
+  --color-slate-300: #45454a; --color-slate-400: #8a8a93; --color-slate-500: #a6a6ae;
+  --color-slate-600: #bdbdc4; --color-slate-700: #d6d6db; --color-slate-800: #e6e6ea;
+  --color-slate-900: #f4f4f5;
+  --color-pink-50: #2a1621;  --color-pink-100: #3d1a2c; --color-pink-200: #5a2440;
+  --color-pink-800: #f9a8d4; --color-pink-900: #fbcfe8;
+  --color-sky-50: #10222e;   --color-sky-100: #12304a;  --color-sky-200: #1e4a6b; --color-sky-300: #2a6390;
+  --color-sky-800: #7dd3fc;  --color-sky-900: #bae6fd;
+  --color-emerald-50: #0f2a20; --color-emerald-100: #123526;
+  --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0; --color-emerald-900: #d1fae5;
+  --color-amber-50: #2e2309; --color-amber-100: #3d2e0b; --color-amber-900: #fde68a;
+  --color-red-50: #2f1414;   --color-red-700: #fca5a5;   --color-red-800: #fecaca;
+  /* Links and focus rings need a lighter sky on dark grounds */
+  --color-accent: #a1bee3;
+}
+:root[data-theme="dark"] .hero-heading { background-image: linear-gradient(90deg, #ff8fab, #a1bee3); }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-slate-50 text-slate-900;
+}
+
+/* Shared building blocks, so every page uses the same button, input and card. */
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
+}
+@utility btn-primary { @apply btn bg-brand text-white hover:bg-brand-hover; }
+@utility btn-secondary { @apply btn border border-slate-300 bg-surface text-slate-800 hover:bg-slate-100; }
+@utility input {
+  @apply w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20;
+}
+@utility label { @apply mb-1 block text-sm font-medium text-slate-700; }
+@utility card { @apply rounded-2xl border border-slate-200 bg-surface shadow-sm; }
+
+/* Hero heading: the one place a gradient is allowed, on text only. */
+.hero-heading {
+  background: linear-gradient(90deg, #be185d, #33588e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

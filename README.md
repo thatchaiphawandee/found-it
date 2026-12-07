@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FOUND IT
 
-## Getting Started
+Lost something? Let's bring it home. A lost and found platform for one school.
 
-First, run the development server:
+Next.js 16 (App Router) · TypeScript · Tailwind CSS 4 · Supabase (Postgres, Auth, Storage, RLS) · Vercel
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Status:** complete. Thai UI, report with photo, browse/filter, smart matching, ownership claims with
+secret-question check and attempt limits, finder approval and return confirmation, My items, My claims,
+notifications, profile, admin dashboard.
+Explanations in Thai: [`docs/day1-explained-th.md`](docs/day1-explained-th.md), [`docs/day2-explained-th.md`](docs/day2-explained-th.md),
+[`docs/day3-and-final-th.md`](docs/day3-and-final-th.md) (architecture, security, deployment, testing checklist, interview prep).
+
+## Run it locally
+
+1. **Create a Supabase project** at supabase.com (free tier is fine).
+2. **Create the database:** Supabase → SQL Editor → paste and Run each file in `supabase/migrations/`, in order (0001, 0002, 0003).
+3. **Auth settings:** Authentication → URL Configuration
+   - Site URL: `http://localhost:3000`
+   - Redirect URLs: add `http://localhost:3000/auth/callback`
+   - (Optional, for quick testing) Authentication → Sign In / Providers → Email → turn off "Confirm email".
+4. **Environment:** copy `.env.example` to `.env.local` and fill in the URL and publishable key from Project Settings → API Keys.
+5. `npm install` then `npm run dev` and open http://localhost:3000.
+
+### Make yourself admin
+Register in the app, then in the SQL Editor:
+```sql
+update public.profiles set role = 'admin' where email = 'you@yourschool.ac.th';
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Limit sign-ups to the school email domain
+```sql
+update public.app_settings set allowed_email_domain = 'yourschool.ac.th';  -- null = anyone
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Deploy to Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Push to GitHub (`.env.local` is git-ignored; check `git status` before pushing).
+2. vercel.com → Add New → Project → import the repo (Next.js is detected).
+3. Add the three variables from `.env.example`; set `NEXT_PUBLIC_SITE_URL` to `https://<project>.vercel.app`.
+4. Deploy, then in Supabase → Authentication → URL Configuration set Site URL to the Vercel URL and add
+   `https://<project>.vercel.app/auth/callback` to Redirect URLs.
+5. Delete test reports in Admin → รายงาน before real use.
 
-## Learn More
+## Tests
 
-To learn more about Next.js, take a look at the following resources:
+- `npm test`: matching algorithm, input validation and image checks (Node's built-in test runner, Node 22.18+).
+- `supabase/tests/run.sh`: runs the migrations, RLS security tests, claim workflow tests and admin tests on a local PostgreSQL 16
+  (expects a server on `/tmp:5499`; set `PGHOST`/`PGPORT` to change). It stubs Supabase's auth and
+  storage schemas, so it never touches your real project.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+src/
+  app/                 pages (routes) and server actions
+  components/          layout/, items/, forms/
+  lib/                 supabase/ (client), auth.ts, items.ts (queries), validation.ts, constants.ts
+  types/database.ts    TypeScript types matching the schema
+  proxy.ts             refreshes the Supabase session cookie (Next 16 renamed middleware to proxy)
+supabase/
+  migrations/          SQL to run in Supabase, in order
+  tests/               local RLS tests
+```
