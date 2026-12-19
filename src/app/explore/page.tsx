@@ -27,7 +27,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-brand">ค้นหาของ</h1>
+        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">ค้นหาของ</h1>
         <p className="mt-1 text-slate-600">รายงานที่เปิดอยู่ {total} รายการ</p>
       </div>
 

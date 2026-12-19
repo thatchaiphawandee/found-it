@@ -16,7 +16,7 @@ export default async function MyItemsPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold text-brand">รายการของฉัน</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-slate-900">รายการของฉัน</h1>
           <p className="mt-1 text-slate-600">รายงานทั้งหมดที่คุณแจ้งไว้</p>
         </div>
         <Link href="/report" className="btn-primary"><Plus className="size-4" aria-hidden />แจ้งของ</Link>

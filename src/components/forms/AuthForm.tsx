@@ -3,15 +3,17 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { signIn, signUp } from "@/app/actions/auth";
+import { TagMark } from "@/components/layout/Logo";
 
 export function AuthForm({ mode, next, domain }: { mode: "login" | "register"; next?: string; domain?: string | null }) {
   const isLogin = mode === "login";
   const [state, action, pending] = useActionState(isLogin ? signIn : signUp, undefined);
 
   return (
-    <div className="card mx-auto w-full max-w-md p-6 sm:p-8">
-      <h1 className="text-2xl font-semibold text-slate-900">{isLogin ? "เข้าสู่ระบบ" : "สร้างบัญชี"}</h1>
-      <p className="mt-1 text-sm text-slate-600">
+    <div className="card relative mx-auto mt-4 w-full max-w-md p-6 pt-10 sm:mt-10 sm:p-8 sm:pt-12">
+      <TagMark className="absolute -top-7 left-1/2 size-14 -translate-x-1/2 drop-shadow-[0_8px_14px_rgb(190_24_93/0.35)]" />
+      <h1 className="text-center text-3xl font-semibold tracking-tight text-slate-900">{isLogin ? "เข้าสู่ระบบ" : "สร้างบัญชี"}</h1>
+      <p className="mt-1 text-center text-sm text-slate-600">
         {isLogin ? "ยินดีต้อนรับกลับ" : domain ? `ใช้อีเมลโรงเรียน @${domain}` : "ใช้อีเมลของโรงเรียน"}
       </p>
 

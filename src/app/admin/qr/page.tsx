@@ -1,3 +1,4 @@
+import { TagMark } from "@/components/layout/Logo";
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
 import { PrintButton } from "./PrintButton";
@@ -12,7 +13,7 @@ export default async function OfficeQrPage() {
   return (
     <div className="mx-auto max-w-xl space-y-6 text-center print:max-w-none">
       <div className="space-y-6 rounded-3xl border-2 border-brand p-8 print:border-4">
-        <p className="text-2xl font-semibold text-brand">FOUND IT</p>
+        <p className="flex items-center justify-center gap-2 text-2xl font-semibold text-slate-900"><TagMark className="size-10" />FOUND IT</p>
         <h1 className="text-4xl font-semibold leading-tight text-slate-900">เจอของ?<br />สแกนตรงนี้ก่อนวางของ</h1>
         {/* eslint-disable-next-line @next/next/no-img-element -- plain SVG file; next/image adds nothing here */}
         <img src="/office-qr.svg" alt="QR เปิดฟอร์มแจ้งพบของที่ห้องปกครอง" className="mx-auto size-72 bg-white p-2" />

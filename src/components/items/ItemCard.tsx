@@ -1,5 +1,8 @@
 import Link from "next/link";
-import { CalendarDays, ImageOff, MapPin } from "lucide-react";
+import {
+  Backpack, BookOpen, CalendarDays, Dumbbell, Headphones, IdCard, KeyRound, MapPin, Milk, Package,
+  PencilRuler, Shirt, Smartphone, Wallet, Watch, type LucideIcon,
+} from "lucide-react";
 import { th } from "@/lib/constants";
 import type { ClaimStatus, Custody, Item, ItemStatus, ItemType } from "@/types/database";
 
@@ -39,11 +42,22 @@ export function ClaimBadge({ status }: { status: ClaimStatus }) {
   return <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s.className}`}>{s.text}</span>;
 }
 
-export function ItemImage({ item, className }: { item: Pick<Item, "image_url" | "title">; className: string }) {
+const CATEGORY_ICON: Record<string, LucideIcon> = {
+  Bottle: Milk, Wallet, Phone: Smartphone, Electronics: Headphones, Keys: KeyRound, Bag: Backpack,
+  Clothing: Shirt, Stationery: PencilRuler, Book: BookOpen, "ID card": IdCard, Accessories: Watch,
+  "Sports gear": Dumbbell,
+};
+
+// No photo: the item's category drawn large on its type's tint, so the card still says what it is.
+export function ItemImage({ item, className }: { item: Pick<Item, "image_url" | "title"> & Partial<Pick<Item, "category" | "type">>; className: string }) {
   if (!item.image_url) {
+    const Icon = (item.category && CATEGORY_ICON[item.category]) || Package;
+    const lost = item.type === "lost";
     return (
-      <div className={`flex items-center justify-center bg-slate-100 text-slate-400 ${className}`}>
-        <ImageOff className="size-8" aria-hidden />
+      <div className={`flex items-center justify-center ${lost ? "bg-pink-50 text-brand" : "bg-sky-50 text-accent"} ${className}`}>
+        <span className="grid size-[44%] max-h-24 max-w-24 min-h-12 min-w-12 place-items-center rounded-full bg-surface shadow-md">
+          <Icon className="size-1/2" strokeWidth={1.6} aria-hidden />
+        </span>
       </div>
     );
   }
@@ -57,17 +71,34 @@ export function ItemImage({ item, className }: { item: Pick<Item, "image_url" | 
 export const formatDate = (d: string) =>
   new Date(`${d}T00:00:00`).toLocaleDateString("th-TH", { day: "numeric", month: "short", year: "numeric" });
 
+// A short code printed on the tag, from the item's id. Only for recognising a card at a glance.
+export const tagNo = (id: string) => `#${id.replace(/-/g, "").slice(-4).toUpperCase()}`;
+
+// Each report is a luggage tag: a punched hole, the picture, a perforation, then the details.
 export function ItemCard({ item, badge }: { item: Item; badge?: React.ReactNode }) {
+  const lost = item.type === "lost";
   return (
-    <Link href={`/items/${item.id}`} className="card group flex overflow-hidden sm:flex-col transition-[box-shadow,transform] duration-200 hover:shadow-md active:scale-[0.99] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-accent">
-      <ItemImage item={item} className="w-24 shrink-0 self-stretch sm:aspect-[4/3] sm:w-full sm:self-auto" />
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-3 sm:gap-2 sm:p-4">
-        <div className="flex flex-wrap items-center gap-2">
-          <TypeBadge type={item.type} />
-          {item.status !== "active" ? <StatusBadge status={item.status} /> : <CustodyBadge custody={item.custody} />}
-          {badge}
+    <Link
+      href={`/items/${item.id}`}
+      className="card group relative flex overflow-hidden transition-[box-shadow,transform] duration-300 hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.99] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-accent sm:flex-col"
+    >
+      <span className={`absolute inset-x-0 top-0 z-10 h-1 ${lost ? "bg-school-pink" : "bg-school-blue"}`} aria-hidden />
+      <div className="relative w-28 shrink-0 p-2 sm:w-full sm:pb-3">
+        <span className="tag-hole absolute left-1/2 top-3 z-10 hidden -translate-x-1/2 sm:block" aria-hidden />
+        <div className="h-full overflow-hidden rounded-[10px] sm:aspect-[4/3] sm:h-auto">
+          <ItemImage item={item} className="size-full transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:group-hover:scale-100" />
         </div>
-        <h3 className="font-semibold text-slate-900 group-hover:text-accent">{item.title}</h3>
+      </div>
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 p-3 pl-1 sm:tag-tear sm:gap-2 sm:p-4">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <TypeBadge type={item.type} />
+            {item.status !== "active" ? <StatusBadge status={item.status} /> : <CustodyBadge custody={item.custody} />}
+            {badge}
+          </div>
+          <span className="hidden font-mono text-xs tracking-wider text-slate-400 sm:inline">{tagNo(item.id)}</span>
+        </div>
+        <h3 className="text-base font-semibold text-slate-900 transition-colors group-hover:text-brand">{item.title}</h3>
         <p className="text-sm text-slate-600">{th(item.category)} · {th(item.color)}</p>
         <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-1 text-xs text-slate-500 sm:pt-2">
           <span className="flex items-center gap-1"><MapPin className="size-3.5" aria-hidden />{th(item.location)}</span>
@@ -79,9 +110,9 @@ export function ItemCard({ item, badge }: { item: Item; badge?: React.ReactNode 
 }
 
 export function ItemGrid({ items, empty }: { items: Item[]; empty: React.ReactNode }) {
-  if (items.length === 0) return <div className="card p-8 text-center text-sm text-slate-600">{empty}</div>;
+  if (items.length === 0) return <div className="rounded-2xl border-2 border-dashed border-slate-300 p-8 text-center text-sm text-slate-600">{empty}</div>;
   return (
-    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
       {items.map((item) => <ItemCard key={item.id} item={item} />)}
     </div>
   );

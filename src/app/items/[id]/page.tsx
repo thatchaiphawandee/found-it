@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Landmark, MapPin, Palette, Pencil, Tag } from "lucide-react";
 import { ClaimBox } from "@/components/items/ClaimBox";
 import { ClaimReview } from "@/components/items/ClaimReview";
-import { CustodyBadge, ItemImage, StatusBadge, TypeBadge, formatDate } from "@/components/items/ItemCard";
+import { CustodyBadge, ItemImage, StatusBadge, TypeBadge, formatDate, tagNo } from "@/components/items/ItemCard";
 import { receiveItem } from "@/app/admin/actions";
 import { MatchList } from "@/components/items/MatchList";
 import { getCurrentUser } from "@/lib/auth";
@@ -40,12 +40,17 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
       </Link>
       {typeof error === "string" && <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800">{error}</p>}
 
-      <article className="card grid overflow-hidden md:grid-cols-2">
-        <ItemImage item={item} className="aspect-[4/3] w-full md:aspect-auto md:h-full" />
-        <div className="space-y-6 p-6 sm:p-8">
+      <article className="card relative grid overflow-hidden md:grid-cols-2">
+        <span className={`absolute inset-x-0 top-0 z-10 h-1.5 ${item.type === "lost" ? "bg-school-pink" : "bg-school-blue"}`} aria-hidden />
+        <div className="p-3 md:pr-0">
+          <ItemImage item={item} className="aspect-[4/3] w-full rounded-xl md:aspect-auto md:h-full md:min-h-80" />
+        </div>
+        <div className="relative space-y-6 p-6 sm:p-8">
+          <span className="tag-hole absolute right-6 top-6 hidden sm:block" aria-hidden />
           <div className="space-y-3">
+            <p className="font-mono text-xs tracking-widest text-slate-400">ป้าย {tagNo(item.id)}</p>
             <div className="flex flex-wrap gap-2"><TypeBadge type={item.type} /><StatusBadge status={item.status} />{item.status === "active" && <CustodyBadge custody={item.custody} />}</div>
-            <h1 className="text-3xl font-semibold text-slate-900">{item.title}</h1>
+            <h1 className="text-balance text-4xl font-semibold tracking-tight text-slate-900">{item.title}</h1>
             {item.description && <p className="whitespace-pre-line text-slate-700">{item.description}</p>}
           </div>
           <dl className="grid grid-cols-2 gap-4">

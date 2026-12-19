@@ -13,8 +13,8 @@ const ICON = { system: Monitor, light: Sun, dark: Moon };
 const read = (): Theme => {
   try {
     const v = localStorage.getItem(THEME_KEY);
-    return v === "light" || v === "dark" ? v : "system";
-  } catch { return "system"; }
+    return v === "system" || v === "dark" ? v : "light";
+  } catch { return "light"; }
 };
 const subscribe = (cb: () => void) => {
   window.addEventListener("storage", cb); // another tab changed it
@@ -22,7 +22,7 @@ const subscribe = (cb: () => void) => {
   return () => { window.removeEventListener("storage", cb); window.removeEventListener("themechange", cb); };
 };
 
-// One button that cycles follow device → light → dark. The theme script in
+// One button that cycles light → dark → follow device. The theme script in
 // <head> does the actual work; this only stores the choice and re-runs it.
 export function ThemeToggle() {
   const theme = useSyncExternalStore<Theme | null>(subscribe, read, () => null);

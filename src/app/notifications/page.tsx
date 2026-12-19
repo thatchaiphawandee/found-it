@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-semibold text-brand">การแจ้งเตือน</h1>
+          <h1 className="text-4xl font-semibold tracking-tight text-slate-900">การแจ้งเตือน</h1>
           <p className="mt-1 text-slate-600">คำขอรับของ ผลการตรวจสอบ และการส่งคืน</p>
         </div>
         {unread && (

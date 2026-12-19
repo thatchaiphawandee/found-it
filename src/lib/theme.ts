@@ -1,4 +1,4 @@
-// Theme choice: "system" follows the device, "light"/"dark" are fixed.
+// Theme choice: "system" follows the device, "light"/"dark" are fixed. No saved choice means light.
 // Kept in localStorage; <html data-theme> always holds the resolved light/dark.
 export type Theme = "system" | "light" | "dark";
 export const THEME_KEY = "theme";
@@ -8,8 +8,8 @@ export const THEME_KEY = "theme";
 export const themeScript = `(() => {
   const m = matchMedia("(prefers-color-scheme: dark)");
   const apply = () => {
-    let t = "system";
-    try { t = localStorage.getItem("${THEME_KEY}") || "system"; } catch {}
+    let t = "light";
+    try { t = localStorage.getItem("${THEME_KEY}") || "light"; } catch {}
     document.documentElement.dataset.theme = t === "system" ? (m.matches ? "dark" : "light") : t;
   };
   apply();

@@ -30,7 +30,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-3xl font-semibold text-brand">ผู้ดูแลระบบ</h1>
+        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">ผู้ดูแลระบบ</h1>
         <p className="mt-1 text-slate-600">จัดการรายงาน คำขอ และผู้ใช้ทั้งหมด</p>
       </div>
       <nav aria-label="ส่วนของผู้ดูแลระบบ" className="flex gap-1 overflow-x-auto border-b border-slate-200 [scrollbar-width:none]">
@@ -203,7 +203,7 @@ async function Overview() {
         {cards.map((c) => (
           <div key={c.label} className="card p-5">
             <p className="text-sm text-slate-600">{c.label}</p>
-            <p className="mt-1 text-3xl font-semibold text-brand">{c.value}</p>
+            <p className="mt-1 text-4xl font-semibold tracking-tight text-slate-900">{c.value}</p>
           </div>
         ))}
       </section>

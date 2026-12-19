@@ -23,12 +23,14 @@ export default async function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       {/* Who you are */}
-      <section className="flex flex-col items-center gap-4 rounded-3xl bg-pink-50 px-6 py-8 text-center sm:flex-row sm:text-left">
-        <span className="grid size-20 shrink-0 place-items-center rounded-full bg-brand text-3xl font-semibold text-white" aria-hidden>
+      <section className="card relative flex flex-col items-center gap-4 overflow-hidden px-6 pb-8 pt-16 text-center sm:flex-row sm:items-end sm:pt-20 sm:text-left">
+        <span className="absolute inset-x-0 top-0 h-20 bg-pink-100 sm:h-24" aria-hidden />
+        <span className="tag-hole absolute right-6 top-6" aria-hidden />
+        <span className="relative grid size-24 shrink-0 place-items-center rounded-full bg-brand text-4xl font-semibold text-white shadow-lg ring-4 ring-surface" aria-hidden>
           {initial(user.full_name, user.email)}
         </span>
-        <div className="min-w-0 space-y-1">
-          <h1 className="text-2xl font-semibold text-slate-900">{user.full_name || "ยังไม่ได้ตั้งชื่อ"}</h1>
+        <div className="relative min-w-0 space-y-1">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{user.full_name || "ยังไม่ได้ตั้งชื่อ"}</h1>
           <p className="break-all text-sm text-slate-600">{user.email}</p>
           <div className="flex flex-wrap items-center justify-center gap-2 pt-1 sm:justify-start">
             <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${isAdmin ? "bg-pink-200 text-pink-900" : "bg-sky-100 text-sky-900"}`}>

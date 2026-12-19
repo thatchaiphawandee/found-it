@@ -22,7 +22,7 @@ export default async function MyClaimsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-3xl font-semibold text-brand">คำขอของฉัน</h1>
+        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">คำขอของฉัน</h1>
         <p className="mt-1 text-slate-600">ติดตามสถานะคำขอรับของที่คุณส่งไป</p>
       </div>
 

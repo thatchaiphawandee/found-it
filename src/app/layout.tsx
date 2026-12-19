@@ -3,6 +3,7 @@ import Link from "next/link";
 import Script from "next/script";
 import { Kanit } from "next/font/google";
 import { Navbar } from "@/components/layout/Navbar";
+import { TagMark } from "@/components/layout/Logo";
 import { siteUrl } from "@/lib/site-url";
 import { themeScript } from "@/lib/theme";
 import "./globals.css";
@@ -33,12 +34,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
           {children}
         </main>
-        <footer className="print:hidden border-t border-slate-200 py-6 text-center text-sm text-slate-500">
-          <p>FOUND IT · ของหาย? เราช่วยพากลับได้</p>
-          <nav aria-label="ข้อมูลทางกฎหมาย" className="mt-1 flex justify-center gap-4">
-            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-slate-700 hover:underline">นโยบายความเป็นส่วนตัว</Link>
-            <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-slate-700 hover:underline">ข้อกำหนดการใช้งาน</Link>
-          </nav>
+        <footer className="print:hidden border-t border-slate-200 bg-surface/60">
+          <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex items-center gap-3">
+              <TagMark className="size-8" />
+              <p className="leading-tight">
+                <span className="block font-semibold text-slate-800">FOUND IT · ของหาย? เราช่วยพากลับได้</span>
+                <span className="block">โรงเรียนสวนกุหลาบวิทยาลัย ธนบุรี · ห้องปกครอง</span>
+              </p>
+            </div>
+            <nav aria-label="ข้อมูลทางกฎหมาย" className="flex gap-4">
+              <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-slate-800 hover:underline">นโยบายความเป็นส่วนตัว</Link>
+              <Link href="/terms" className="inline-flex min-h-11 items-center hover:text-slate-800 hover:underline">ข้อกำหนดการใช้งาน</Link>
+            </nav>
+          </div>
         </footer>
       </body>
     </html>
