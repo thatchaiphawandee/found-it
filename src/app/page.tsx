@@ -5,8 +5,8 @@ import { getRecentItems, getStats } from "@/lib/items";
 import type { Item } from "@/types/database";
 
 const STEPS = [
-  { icon: QrCode, tint: "bg-school-pink text-[#5a1030]", title: "แจ้งของ", body: "เจอของ เอาไปส่งห้องปกครองแล้วสแกน QR กรอกฟอร์ม ทำของหายก็แจ้งไว้ได้" },
-  { icon: Search, tint: "bg-school-blue text-[#132a48]", title: "ดูของที่ตรงกัน", body: "ระบบเรียงของที่น่าจะใช่ไว้บนสุด พร้อมบอกเป็นเปอร์เซ็นต์ว่าตรงแค่ไหน" },
+  { icon: QrCode, tint: "bg-school-pink text-[#4a0c2e]", title: "แจ้งของ", body: "เจอของ เอาไปส่งห้องปกครองแล้วสแกน QR กรอกฟอร์ม ทำของหายก็แจ้งไว้ได้" },
+  { icon: Search, tint: "bg-school-blue text-[#032c44]", title: "ดูของที่ตรงกัน", body: "ระบบเรียงของที่น่าจะใช่ไว้บนสุด พร้อมบอกเป็นเปอร์เซ็นต์ว่าตรงแค่ไหน" },
   { icon: BadgeCheck, tint: "bg-[#9fe0c0] text-[#0d3b26]", title: "ตอบคำถามแล้วรับของ", body: "ตอบคำถามยืนยัน ครูตรวจแล้วไปรับที่ห้องปกครองพร้อมบัตรนักเรียน" },
 ];
 

@@ -22,7 +22,7 @@ export async function Navbar() {
     <header className="print:hidden sticky top-0 z-40 border-b border-slate-200/80 bg-surface/80 shadow-[0_1px_0_rgb(255_255_255/0.6)_inset,0_6px_20px_-14px_rgb(60_40_20/0.35)] backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5 text-slate-900">
-          <TagMark className="size-9 drop-shadow-[0_3px_6px_rgb(190_24_93/0.3)]" />
+          <TagMark className="size-9 drop-shadow-[0_3px_6px_rgb(176_48_111/0.3)]" />
           <span className="leading-tight">
             <span className="block text-lg font-semibold tracking-wide">FOUND IT</span>
             <span className="block text-xs font-normal text-slate-600">สวนกุหลาบวิทยาลัย ธนบุรี</span>

@@ -9,28 +9,30 @@
 
 /* Not inline: utilities then read these as CSS variables, so dark mode below can remap them. */
 @theme {
-  /* Suankularb Wittayalai Thonburi colours: pink #FF8FAB and blue #78A3D4.
-     Those two are too light for white text, so buttons and links use deeper shades
-     of the same hues; the light ones are for grounds and bands. All pass 4.5:1. */
-  --color-brand: #be185d;
-  --color-brand-hover: #9d174d;
-  --color-accent: #33588e;
-  --color-school-pink: #ff8fab;
-  --color-school-blue: #78a3d4;
-  --color-pink-50: #fff1f4;
-  --color-pink-100: #ffe1e9;
-  --color-pink-200: #ffc4d3;
-  /* The sky scale is rebuilt on the school blue, so every info tint follows it. */
-  --color-sky-50: #f2f6fc;
-  --color-sky-100: #e2ebf7;
-  --color-sky-200: #c6d7ef;
-  --color-sky-300: #a1bee3;
-  --color-sky-400: #78a3d4;
-  --color-sky-500: #5686c4;
-  --color-sky-600: #3f6dad;
-  --color-sky-700: #33588e;
-  --color-sky-800: #2c4a74;
-  --color-sky-900: #273f5f;
+  /* Suankularb Wittayalai colours, taken from the school crest: pink #E566A6 and blue #0198DC.
+     Both are too light for text, so buttons and links use deeper shades of the same hues
+     (all pass 4.5:1); the crest colours themselves are for stripes, marks and bands. */
+  --color-brand: #b0306f;
+  --color-brand-hover: #8f2259;
+  --color-accent: #0a6aa1;
+  --color-school-pink: #e566a6;
+  --color-school-blue: #0198dc;
+  --color-pink-50: #fdf0f7;
+  --color-pink-100: #fbdcec;
+  --color-pink-200: #f6bcd9;
+  --color-pink-800: #8f2259;
+  --color-pink-900: #6e1a45;
+  /* The sky scale is rebuilt on the crest blue, so every info tint follows it. */
+  --color-sky-50: #eef8fd;
+  --color-sky-100: #d6eefa;
+  --color-sky-200: #ade0f5;
+  --color-sky-300: #74cbee;
+  --color-sky-400: #33b2e6;
+  --color-sky-500: #0198dc;
+  --color-sky-600: #0181bd;
+  --color-sky-700: #0a6aa1;
+  --color-sky-800: #0c5683;
+  --color-sky-900: #0e476b;
   /* Warm neutrals: paper and pencil instead of the cold blue-grey default.
      Every page uses slate-*, so remapping the scale here warms the whole site. */
   --color-slate-50: #f6f1e9;
@@ -65,9 +67,9 @@
   --color-slate-600: #bdbdc4; --color-slate-700: #d6d6db; --color-slate-800: #e6e6ea;
   --color-slate-900: #f4f4f5;
   --color-pink-50: #2a1621;  --color-pink-100: #3d1a2c; --color-pink-200: #5a2440;
-  --color-pink-800: #f9a8d4; --color-pink-900: #fbcfe8;
+  --color-pink-800: #f2a3cb; --color-pink-900: #fbdcec;
   --color-sky-50: #10222e;   --color-sky-100: #12304a;  --color-sky-200: #1e4a6b; --color-sky-300: #2a6390;
-  --color-sky-800: #7dd3fc;  --color-sky-900: #bae6fd;
+  --color-sky-800: #74cbee;  --color-sky-900: #d6eefa;
   --color-emerald-50: #0f2a20; --color-emerald-100: #123526;
   --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0; --color-emerald-900: #d1fae5;
   --color-amber-50: #2e2309; --color-amber-100: #3d2e0b; --color-amber-900: #fde68a;
@@ -76,7 +78,7 @@
   --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -12px rgb(0 0 0 / 0.7);
   --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -20px rgb(0 0 0 / 0.8);
   /* Links and focus rings need a lighter sky on dark grounds */
-  --color-accent: #a1bee3;
+  --color-accent: #74cbee;
 }
 
 body {
@@ -90,7 +92,7 @@ body {
 /* The primary button: a lit top edge and a pink drop, so it sits above the page. */
 @utility btn-primary {
   @apply btn bg-brand text-white hover:bg-brand-hover;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(80 10 40 / 0.25), 0 8px 18px -8px rgb(190 24 93 / 0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(80 10 40 / 0.25), 0 8px 18px -8px rgb(176 48 111 / 0.6);
 }
 @utility btn-secondary {
   @apply btn border border-slate-200 bg-surface text-slate-800 shadow-sm hover:border-slate-300 hover:shadow-md;
@@ -104,13 +106,13 @@ body {
 
 /* A word marked with the school's pink highlighter. */
 .marker {
-  background-image: linear-gradient(transparent 62%, rgb(255 143 171 / 0.55) 62%, rgb(255 143 171 / 0.55) 92%, transparent 92%);
+  background-image: linear-gradient(transparent 62%, rgb(229 102 166 / 0.4) 62%, rgb(229 102 166 / 0.4) 92%, transparent 92%);
   padding-inline: 0.08em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 :root[data-theme="dark"] .marker {
-  background-image: linear-gradient(transparent 62%, rgb(190 24 93 / 0.6) 62%, rgb(190 24 93 / 0.6) 92%, transparent 92%);
+  background-image: linear-gradient(transparent 62%, rgb(176 48 111 / 0.6) 62%, rgb(176 48 111 / 0.6) 92%, transparent 92%);
 }
 
 /* The tag's punched hole: shows the page ground through the card. */
