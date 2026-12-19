@@ -12,8 +12,10 @@
   /* Suankularb Wittayalai colours, taken from the school crest: pink #E566A6 and blue #0198DC.
      Both are too light for text, so buttons and links use deeper shades of the same hues
      (all pass 4.5:1); the crest colours themselves are for stripes, marks and bands. */
-  --color-brand: #b0306f;
-  --color-brand-hover: #8f2259;
+  --color-brand: #c63d84;
+  --color-brand-hover: #b0306f;
+  --color-blue: #0077b6;
+  --color-blue-hover: #0a6aa1;
   --color-accent: #0a6aa1;
   --color-school-pink: #e566a6;
   --color-school-blue: #0198dc;
@@ -92,7 +94,19 @@ body {
 /* The primary button: a lit top edge and a pink drop, so it sits above the page. */
 @utility btn-primary {
   @apply btn bg-brand text-white hover:bg-brand-hover;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 1px 2px rgb(80 10 40 / 0.25), 0 8px 18px -8px rgb(176 48 111 / 0.6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(80 10 40 / 0.25), 0 8px 18px -8px rgb(229 102 166 / 0.75);
+}
+/* The school's other colour, for anything about a found item. */
+@utility btn-blue {
+  @apply btn bg-blue text-white hover:bg-blue-hover;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 40 70 / 0.25), 0 8px 18px -8px rgb(1 152 220 / 0.75);
+}
+/* Tinted pair for "I lost" / "I found": the crest colours as a soft fill. */
+@utility btn-pink-soft {
+  @apply btn border border-pink-200 bg-pink-50 text-pink-900 shadow-sm hover:border-school-pink hover:bg-pink-100 hover:shadow-md;
+}
+@utility btn-blue-soft {
+  @apply btn border border-sky-200 bg-sky-50 text-sky-900 shadow-sm hover:border-school-blue hover:bg-sky-100 hover:shadow-md;
 }
 @utility btn-secondary {
   @apply btn border border-slate-200 bg-surface text-slate-800 shadow-sm hover:border-slate-300 hover:shadow-md;

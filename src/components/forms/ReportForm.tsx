@@ -45,7 +45,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
           <legend className="label">เกิดอะไรขึ้น?</legend>
           <div className="grid grid-cols-2 gap-2">
             {(["lost", "found"] as const).map((t) => (
-              <label key={t} className={`cursor-pointer rounded-lg border px-4 py-3 text-center text-sm font-semibold transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${type === t ? "border-brand bg-brand text-white" : "border-slate-300 bg-surface text-slate-700 hover:bg-slate-50"}`}>
+              <label key={t} className={`cursor-pointer rounded-lg border px-4 py-3 text-center text-sm font-semibold transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${type === t ? (t === "found" ? "border-blue bg-blue text-white shadow-md" : "border-brand bg-brand text-white shadow-md") : "border-slate-200 bg-surface text-slate-700 hover:bg-slate-50"}`}>
                 <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
                 {t === "lost" ? "ฉันทำของหาย" : "ฉันพบของ"}
               </label>
@@ -119,7 +119,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       )}
 
       {state?.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
-      <button type="submit" className="btn-primary w-full sm:w-auto" disabled={pending || photo.busy}>
+      <button type="submit" className={`${type === "found" ? "btn-blue" : "btn-primary"} w-full sm:w-auto`} disabled={pending || photo.busy}>
         {pending ? "กำลังบันทึก…" : item ? "บันทึกการแก้ไข" : "ส่งรายงาน"}
       </button>
     </form>

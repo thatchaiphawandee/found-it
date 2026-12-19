@@ -36,11 +36,11 @@ export default async function HomePage() {
           </form>
 
           <div className="rise rise-2 mx-auto mt-4 grid max-w-xl gap-3 sm:grid-cols-2 lg:mx-0">
-            <Link href="/report?type=lost" className="btn-secondary h-12 text-base">
-              <SearchX className="size-5 text-brand" aria-hidden />ฉันทำของหาย
+            <Link href="/report?type=lost" className="btn-pink-soft h-12 text-base">
+              <SearchX className="size-5" aria-hidden />ฉันทำของหาย
             </Link>
-            <Link href="/report?type=found" className="btn-secondary h-12 text-base">
-              <PackageOpen className="size-5 text-accent" aria-hidden />ฉันเจอของ
+            <Link href="/report?type=found" className="btn-blue-soft h-12 text-base">
+              <PackageOpen className="size-5" aria-hidden />ฉันเจอของ
             </Link>
           </div>
 

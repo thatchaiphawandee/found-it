@@ -38,7 +38,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
             key={value}
             href={hrefWith({ type: value, page: "" })}
             aria-current={filters.type === value ? "page" : undefined}
-            className="btn min-h-11 border border-slate-300 bg-surface text-slate-700 hover:bg-slate-100 aria-[current=page]:border-brand aria-[current=page]:bg-brand aria-[current=page]:text-white"
+            className={`btn min-h-11 border border-slate-200 bg-surface text-slate-700 shadow-sm hover:bg-slate-100 aria-[current=page]:text-white ${value === "found" ? "aria-[current=page]:border-blue aria-[current=page]:bg-blue" : "aria-[current=page]:border-brand aria-[current=page]:bg-brand"}`}
           >
             {label}
           </Link>
