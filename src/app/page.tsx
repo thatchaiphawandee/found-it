@@ -18,19 +18,19 @@ export default async function HomePage() {
       <section className="grid items-center gap-10 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
         <div>
           <h1 className="text-[clamp(3rem,6.4vw,5.5rem)] font-medium leading-[1.15] tracking-tight">
-            <span className="text-school-pink">ของหาย?</span>
+            <span className="text-title-pink">ของหาย?</span>
             <br />
-            <span className="text-school-blue"><span className="inline-block">เราช่วย</span><span className="inline-block">พากลับได้</span></span>
+            <span className="text-title-blue"><span className="inline-block">เราช่วย</span><span className="inline-block">พากลับได้</span></span>
           </h1>
-          <form action="/explore" role="search" className="mt-8 flex items-center gap-2 rounded-3xl border border-slate-300 p-2 pl-6 transition-colors focus-within:border-accent">
+          <form action="/explore" role="search" className="mt-8 flex items-center gap-2 rounded-3xl border border-slate-300 bg-surface p-2 pl-6 transition-colors focus-within:border-accent">
             <label htmlFor="home-q" className="sr-only">ค้นหาของ</label>
             <input id="home-q" name="q" className="h-12 w-full min-w-0 bg-transparent text-lg placeholder:text-slate-500 focus:outline-none" placeholder="คุณกำลังหาอะไร" />
-            <button className="btn h-12 shrink-0 rounded-2xl bg-slate-900 px-6 text-base text-ground hover:bg-slate-700" type="submit">ค้นหา</button>
+            <button className="btn h-12 shrink-0 rounded-2xl bg-slate-900 px-6 text-base text-surface hover:bg-slate-700" type="submit">ค้นหา</button>
           </form>
           <ul aria-label="ค้นตามประเภทของ" className="mt-4 flex flex-wrap gap-2">
             {SHORTCUTS.map((c) => (
               <li key={c}>
-                <Link href={`/explore?category=${encodeURIComponent(c)}`} className="inline-flex min-h-11 items-center rounded-2xl bg-slate-100 px-4 text-sm text-slate-700 transition-colors hover:bg-sky-100 hover:text-sky-900 focus-visible:outline-2 focus-visible:outline-accent">{th(c)}</Link>
+                <Link href={`/explore?category=${encodeURIComponent(c)}`} className="inline-flex min-h-11 items-center rounded-2xl bg-surface px-4 text-sm text-slate-700 transition-colors hover:bg-sky-100 hover:text-sky-900 focus-visible:outline-2 focus-visible:outline-accent">{th(c)}</Link>
               </li>
             ))}
           </ul>

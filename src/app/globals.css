@@ -9,7 +9,7 @@
 
 /* Not inline: utilities then read these as CSS variables, so dark mode below can remap them. */
 @theme {
-  /* School crest colours: pink #E566A6 for lost, blue #0198DC for found, on a white page.
+  /* School crest colours: pink #E566A6 for lost, blue #0198DC for found, on a soft blue-grey page.
      They are too light for small text, so buttons and links use deeper shades (all pass 4.5:1);
      the crest colours themselves are for the headline, marks and tints. */
   --color-brand: #c63d84;
@@ -19,14 +19,17 @@
   --color-accent: #0a6aa1;
   --color-school-pink: #e566a6;
   --color-school-blue: #0198dc;
-  --color-pink-50: #fdf0f7;
-  --color-pink-100: #fbdcec;
+  /* Headline versions, a step deeper so they pass 3:1 on the tinted page. */
+  --color-title-pink: #dc5398;
+  --color-title-blue: #008acb;
+  --color-pink-50: #fce6f1;
+  --color-pink-100: #f8cfe3;
   --color-pink-200: #f6bcd9;
   --color-pink-800: #8f2259;
   --color-pink-900: #6e1a45;
   /* The sky scale is rebuilt on the crest blue, so every info tint follows it. */
-  --color-sky-50: #eef8fd;
-  --color-sky-100: #d6eefa;
+  --color-sky-50: #d9eefa;
+  --color-sky-100: #bfe2f6;
   --color-sky-200: #ade0f5;
   --color-sky-300: #74cbee;
   --color-sky-400: #33b2e6;
@@ -36,12 +39,12 @@
   --color-sky-800: #0c5683;
   --color-sky-900: #0e476b;
   /* Plain greys, so the only colours on the page are the school's pink and blue. */
-  --color-slate-50: #f6f6f6;
-  --color-slate-100: #f0f0f0;
-  --color-slate-200: #e4e4e4;
-  --color-slate-300: #cfcfcf;
+  --color-slate-50: #e4ebf2;
+  --color-slate-100: #e0e8ef;
+  --color-slate-200: #d3dde6;
+  --color-slate-300: #bccad6;
   --color-slate-400: #949494;
-  --color-slate-500: #6e6e6e;
+  --color-slate-500: #5f6871;
   --color-slate-600: #595959;
   --color-slate-700: #3d3d3d;
   --color-slate-800: #262626;
@@ -58,7 +61,8 @@
    user's choice (light by default, dark, or follow device) before first paint.
    Tailwind colours are CSS variables, so remapping the palette here flips every
    page without dark: classes in components. Grounds come from the allowed dark set. */
-:root { --surface: #ffffff; --ground: #ffffff; --ink: #111111; color-scheme: light; }
+/* The page is a soft blue-grey, easier on the eyes than white; fields and boxes stay white on it. */
+:root { --surface: #ffffff; --ground: #edf3f8; --ink: #111111; color-scheme: light; }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface: #1f1f1f;
@@ -78,6 +82,8 @@
   --color-red-50: #2f1414;   --color-red-700: #fca5a5;   --color-red-800: #fecaca;
   /* Links and focus rings need a lighter blue on dark grounds */
   --color-accent: #74cbee;
+  --color-title-pink: #e566a6;
+  --color-title-blue: #0198dc;
 }
 
 body {

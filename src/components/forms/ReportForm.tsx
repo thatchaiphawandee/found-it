@@ -42,7 +42,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       ) : (
         <fieldset>
           <legend className="label">เกิดอะไรขึ้น?</legend>
-          <div className="grid grid-cols-2 gap-1 rounded-2xl border border-slate-300 p-1">
+          <div className="grid grid-cols-2 gap-1 rounded-2xl border border-slate-300 bg-surface p-1">
             {(["lost", "found"] as const).map((t) => (
               <label key={t} className={`cursor-pointer rounded-xl px-4 py-3 text-center text-base font-medium transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-accent ${type === t ? (t === "found" ? "bg-blue text-white" : "bg-brand text-white") : "bg-surface text-slate-600 hover:bg-slate-50"}`}>
                 <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
