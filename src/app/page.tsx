@@ -78,10 +78,10 @@ function Way(props: { tone: string; text: string; button: string; count: number;
   return (
     <div className={`flex flex-col justify-between gap-6 rounded-3xl p-6 ${props.tone}`}>
       <div className="flex items-center justify-between gap-4">
-        <p className={`whitespace-nowrap ${props.text}`}><span className="block text-4xl leading-tight sm:mr-2 sm:inline font-medium tabular-nums">{props.count.toLocaleString("th-TH")}</span>{props.label}</p>
+        <p className={`whitespace-nowrap ${props.text}`}><span className="block text-4xl leading-tight lg:mr-2 lg:inline font-medium tabular-nums">{props.count.toLocaleString("th-TH")}</span>{props.label}</p>
         <div className="flex gap-2 max-[379px]:[&>*:nth-child(3)]:hidden">
           {props.items.slice(0, 3).map((it) => (
-            <Link key={it.id} href={`/items/${it.id}`} aria-label={it.title} className="size-12 overflow-hidden rounded-2xl transition-opacity sm:size-14 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-accent">
+            <Link key={it.id} href={`/items/${it.id}`} aria-label={it.title} className="size-12 overflow-hidden rounded-2xl transition-opacity lg:size-14 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-accent">
               <ItemImage item={it} className="size-full" />
             </Link>
           ))}
