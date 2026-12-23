@@ -35,7 +35,7 @@ export default async function HomePage() {
             ))}
           </ul>
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-1">
           <Way tone="bg-pink-50" text="text-pink-900" button="btn-primary" count={stats.lost} label="ชิ้นกำลังตามหา" items={lost} href="/report?type=lost" action="แจ้งของหาย" />
           <Way tone="bg-sky-50" text="text-sky-900" button="btn-blue" count={stats.waiting} label="ชิ้นรอเจ้าของ" items={found} href="/report?type=found" action="แจ้งว่าเจอของ" />
         </div>
