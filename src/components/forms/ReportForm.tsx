@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { Landmark, LockKeyhole } from "lucide-react";
 import { updateReport } from "@/app/items/actions";
 import { createReport } from "@/app/report/actions";
 import { CATEGORIES, COLORS, LOCATIONS, th } from "@/lib/constants";
@@ -34,7 +33,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
   };
 
   return (
-    <form action={action} className="card space-y-6 p-6 sm:p-8">
+    <form action={action} className="space-y-8">
       {item ? (
         <>
           <input type="hidden" name="id" value={item.id} />
@@ -43,9 +42,9 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       ) : (
         <fieldset>
           <legend className="label">เกิดอะไรขึ้น?</legend>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-slate-300">
             {(["lost", "found"] as const).map((t) => (
-              <label key={t} className={`cursor-pointer rounded-lg border px-4 py-3 text-center text-sm font-semibold transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent ${type === t ? (t === "found" ? "border-blue bg-blue text-white shadow-md" : "border-brand bg-brand text-white shadow-md") : "border-slate-200 bg-surface text-slate-700 hover:bg-slate-50"}`}>
+              <label key={t} className={`cursor-pointer px-4 py-4 text-center text-lg font-semibold transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-accent ${type === t ? (t === "found" ? "bg-blue text-white" : "bg-brand text-white") : "bg-surface text-slate-600 hover:bg-slate-50"}`}>
                 <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
                 {t === "lost" ? "ฉันทำของหาย" : "ฉันพบของ"}
               </label>
@@ -83,8 +82,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       </div>
 
       {type === "found" && !item && (
-        <p className="flex gap-2 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">
-          <Landmark className="size-5 shrink-0" aria-hidden />
+        <p className="border-y border-slate-200 py-4 text-slate-700">
           {atOffice
             ? "วางของไว้กับครูห้องปกครองหลังส่งฟอร์มนี้ ครูจะกดรับของเข้า"
             : "ของที่เจอทุกชิ้นส่งคืนผ่านห้องปกครอง นำของไปส่งที่ห้องปกครองแล้วกรอกฟอร์มนี้ ครูจะกดรับของเข้า"}
@@ -92,9 +90,9 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       )}
 
       {type === "found" && !item && (
-        <fieldset className="space-y-4 rounded-xl border border-sky-200 bg-sky-50 p-4">
-          <legend className="flex items-center gap-2 px-1 text-sm font-semibold text-brand">
-            <LockKeyhole className="size-4" aria-hidden /> คำถามยืนยันความเป็นเจ้าของ
+        <fieldset className="space-y-4 rounded-lg bg-sky-50 p-5 sm:p-6">
+          <legend className="float-left mb-4 w-full text-xl font-semibold text-slate-900 [&+*]:clear-both">
+            คำถามยืนยันความเป็นเจ้าของ
           </legend>
           <p className="text-sm text-slate-700">
             ตั้งคำถามที่มีแต่เจ้าของตัวจริงตอบได้ คนที่ขอรับของต้องตอบคำถามนี้ ครูห้องปกครองจะเทียบคำตอบก่อนคืนของ
@@ -103,8 +101,8 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
           <div className="text-sm text-slate-700">
             <p className="font-medium">ถามสิ่งที่ตอบได้คำเดียวชัดๆ</p>
             <ul className="mt-1 space-y-0.5">
-              <li>✓ ชื่อที่เขียนไว้บนของ, สติกเกอร์เป็นรูปอะไร, ข้างในมีอะไร</li>
-              <li>✗ สีอะไร (แต่ละคนเรียกสีต่างกัน), ยี่ห้ออะไร (เห็นได้จากรูป)</li>
+              <li><b>ควรถาม</b> ชื่อที่เขียนไว้บนของ, สติกเกอร์เป็นรูปอะไร, ข้างในมีอะไร</li>
+              <li><b>ไม่ควรถาม</b> สีอะไร (แต่ละคนเรียกสีต่างกัน), ยี่ห้ออะไร (เห็นได้จากรูป)</li>
             </ul>
           </div>
           <div>
@@ -119,7 +117,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       )}
 
       {state?.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
-      <button type="submit" className={`${type === "found" ? "btn-blue" : "btn-primary"} w-full sm:w-auto`} disabled={pending || photo.busy}>
+      <button type="submit" className={`${type === "found" ? "btn-blue" : "btn-primary"} h-12 w-full px-8 text-base sm:w-auto`} disabled={pending || photo.busy}>
         {pending ? "กำลังบันทึก…" : item ? "บันทึกการแก้ไข" : "ส่งรายงาน"}
       </button>
     </form>

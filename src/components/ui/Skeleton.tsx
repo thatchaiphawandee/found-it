@@ -1,15 +1,12 @@
 // Grey shapes the size of the real content, shown while a page loads.
 export function CardGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4" aria-hidden>
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4" aria-hidden>
       {Array.from({ length: count }, (_, i) => (
-        <div key={i} className="card flex overflow-hidden sm:flex-col">
-          <div className="w-24 shrink-0 animate-pulse bg-slate-100 sm:aspect-[4/3] sm:w-full motion-reduce:animate-none" />
-          <div className="flex-1 space-y-2 p-3 sm:p-4">
-            <div className="h-4 w-14 rounded-full bg-slate-100" />
-            <div className="h-4 w-3/4 rounded bg-slate-100" />
-            <div className="h-3 w-1/2 rounded bg-slate-100" />
-          </div>
+        <div key={i} className="space-y-2">
+          <div className="aspect-square animate-pulse rounded-lg bg-slate-100 motion-reduce:animate-none" />
+          <div className="h-4 w-3/4 rounded bg-slate-100" />
+          <div className="h-3 w-1/2 rounded bg-slate-100" />
         </div>
       ))}
     </div>

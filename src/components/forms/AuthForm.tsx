@@ -3,18 +3,21 @@
 import Link from "next/link";
 import { useActionState } from "react";
 import { signIn, signUp } from "@/app/actions/auth";
-import { TagMark } from "@/components/layout/Logo";
 
 export function AuthForm({ mode, next, domain }: { mode: "login" | "register"; next?: string; domain?: string | null }) {
   const isLogin = mode === "login";
   const [state, action, pending] = useActionState(isLogin ? signIn : signUp, undefined);
 
   return (
-    <div className="card relative mx-auto mt-4 w-full max-w-md p-6 pt-10 sm:mt-10 sm:p-8 sm:pt-12">
-      <TagMark className="absolute -top-7 left-1/2 size-14 -translate-x-1/2 drop-shadow-[0_8px_14px_rgb(176_48_111/0.35)]" />
-      <h1 className="text-center text-3xl font-semibold tracking-tight text-slate-900">{isLogin ? "เข้าสู่ระบบ" : "สร้างบัญชี"}</h1>
-      <p className="mt-1 text-center text-sm text-slate-600">
-        {isLogin ? "ยินดีต้อนรับกลับ" : domain ? `ใช้อีเมลโรงเรียน @${domain}` : "ใช้อีเมลของโรงเรียน"}
+    <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-lg border border-slate-200 md:grid-cols-2">
+      <p className="hidden flex-col text-5xl font-semibold leading-tight tracking-tight text-white md:flex" aria-hidden>
+        <span className="flex flex-1 items-end bg-school-pink p-8 pb-4">ของหาย?</span>
+        <span className="flex-1 bg-school-blue p-8 pt-4">เราช่วย<br />พากลับได้</span>
+      </p>
+      <div className="bg-surface p-6 sm:p-10">
+      <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{isLogin ? "เข้าสู่ระบบ" : "สร้างบัญชี"}</h1>
+      <p className="mt-1 text-slate-600">
+        {isLogin ? "ใช้อีเมลที่สมัครไว้" : domain ? `ใช้อีเมลโรงเรียน @${domain}` : "ใช้อีเมลของโรงเรียน"}
       </p>
 
       {state?.message ? (
@@ -44,18 +47,19 @@ export function AuthForm({ mode, next, domain }: { mode: "login" | "register"; n
               และรับทราบ<Link href="/privacy" className="text-accent hover:underline">นโยบายความเป็นส่วนตัว</Link>
             </p>
           )}
-          <button type="submit" className="btn-primary w-full" disabled={pending}>
+          <button type="submit" className="btn-primary h-12 w-full text-base" disabled={pending}>
             {pending ? "กรุณารอสักครู่…" : isLogin ? "เข้าสู่ระบบ" : "สร้างบัญชี"}
           </button>
         </form>
       )}
 
-      <p className="mt-6 text-center text-sm text-slate-600">
+      <p className="mt-6 text-sm text-slate-600">
         {isLogin ? "ยังไม่มีบัญชี? " : "มีบัญชีอยู่แล้ว? "}
         <Link href={isLogin ? "/register" : "/login"} className="font-medium text-accent hover:underline">
           {isLogin ? "สมัครสมาชิก" : "เข้าสู่ระบบ"}
         </Link>
       </p>
+      </div>
     </div>
   );
 }

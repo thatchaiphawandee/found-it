@@ -1,7 +1,6 @@
 "use client";
 
 import { useActionState } from "react";
-import { ShieldCheck } from "lucide-react";
 import { submitClaim } from "@/app/items/actions";
 
 // "This is my item": answer the finder's private question. The answer goes to the
@@ -14,10 +13,10 @@ export function ClaimBox({ itemId, question, attemptsLeft }: { itemId: string; q
   }
 
   return (
-    <form action={action} className="space-y-4 rounded-xl border border-sky-200 bg-sky-50 p-4">
+    <form action={action} className="space-y-4 rounded-lg bg-sky-50 p-5">
       <input type="hidden" name="item_id" value={itemId} />
-      <h2 className="flex items-center gap-2 font-semibold text-brand">
-        <ShieldCheck className="size-5" aria-hidden /> นี่คือของของฉัน
+      <h2 className="text-xl font-semibold text-slate-900">
+        นี่คือของของฉัน
       </h2>
       <p className="text-sm text-slate-700">ตอบคำถามที่ผู้พบตั้งไว้ ถ้าตอบถูก ผู้พบจะได้รับคำขอของคุณเพื่อตรวจสอบ</p>
       <div>

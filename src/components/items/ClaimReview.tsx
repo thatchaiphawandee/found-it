@@ -13,7 +13,7 @@ export function ClaimReview({ itemId, claims }: { itemId: string; claims: ItemCl
   const wrongGuesses = claims.length - real.length;
 
   return (
-    <section className="card space-y-4 p-6">
+    <section className="space-y-4">
       <div>
         <h2 className="text-xl font-semibold text-slate-900">คำขอรับของ</h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -22,11 +22,11 @@ export function ClaimReview({ itemId, claims }: { itemId: string; claims: ItemCl
         </p>
       </div>
 
-      {real.length === 0 && <p className="text-sm text-slate-600">ยังไม่มีคำขอ</p>}
+      {real.length === 0 && <p className="border-y border-slate-200 py-5 text-slate-600">ยังไม่มีคำขอ</p>}
 
-      <ul className="space-y-3">
+      {real.length > 0 && <ul className="rows">
         {real.map((c) => (
-          <li key={c.id} className="space-y-3 rounded-xl border border-slate-200 p-4">
+          <li key={c.id} className="space-y-3 py-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-medium text-slate-900">{c.claimant_name || "ผู้ใช้"}</p>
               <ClaimBadge status={c.status} />
@@ -57,7 +57,7 @@ export function ClaimReview({ itemId, claims }: { itemId: string; claims: ItemCl
             )}
           </li>
         ))}
-      </ul>
+      </ul>}
 
       {wrongGuesses > 0 && (
         <p className="text-xs text-slate-500">มีการตอบคำถามผิด {wrongGuesses} ครั้ง ระบบไม่ส่งคำขอเหล่านี้ให้คุณ</p>

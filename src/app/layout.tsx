@@ -31,16 +31,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           ข้ามไปยังเนื้อหา
         </a>
         <Navbar />
-        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
+        <main id="main" className="flex-1 py-8">
           {children}
         </main>
-        <footer className="print:hidden border-t border-slate-200 bg-surface/60">
+        <footer className="print:hidden border-t border-slate-200">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="flex items-center gap-3">
               <TagMark className="size-8" />
               <p className="leading-tight">
-                <span className="block font-semibold text-slate-800">FOUND IT · ของหาย? เราช่วยพากลับได้</span>
-                <span className="block">โรงเรียนสวนกุหลาบวิทยาลัย ธนบุรี · ห้องปกครอง</span>
+                <span className="block font-semibold text-slate-800">FOUND IT</span>
+                <span className="block">โรงเรียนสวนกุหลาบวิทยาลัย ธนบุรี</span>
               </p>
             </div>
             <nav aria-label="ข้อมูลทางกฎหมาย" className="flex gap-4">

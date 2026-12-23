@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ClaimBadge, ItemImage } from "@/components/items/ItemCard";
+import { ItemImage } from "@/components/items/ItemCard";
 import { requireUser } from "@/lib/auth";
 import { th } from "@/lib/constants";
 import { getMyClaims } from "@/lib/items";
@@ -23,11 +23,10 @@ export default async function MyClaimsPage() {
     <div className="space-y-8">
       <div>
         <h1 className="text-4xl font-semibold tracking-tight text-slate-900">คำขอของฉัน</h1>
-        <p className="mt-1 text-slate-600">ติดตามสถานะคำขอรับของที่คุณส่งไป</p>
       </div>
 
       {claims.length === 0 && (
-        <div className="card p-8 text-center text-sm text-slate-600">
+        <div className="border-y border-slate-200 py-8 text-slate-600">
           ยังไม่มีคำขอ ถ้าเจอของของคุณใน <Link href="/explore?type=found" className="font-medium text-accent hover:underline">รายการของที่พบ</Link> กด “นี่คือของของฉัน” ได้เลย
         </div>
       )}
@@ -37,8 +36,8 @@ export default async function MyClaimsPage() {
         if (list.length === 0) return null;
         return (
           <section key={status} className="space-y-3">
-            <h2 className="text-lg font-semibold text-slate-900">{title} ({list.length})</h2>
-            <ul className="space-y-3">{list.map((c) => <ClaimRow key={c.id} claim={c} />)}</ul>
+            <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
+            <ul className="rows">{list.map((c) => <ClaimRow key={c.id} claim={c} />)}</ul>
           </section>
         );
       })}
@@ -48,19 +47,18 @@ export default async function MyClaimsPage() {
 
 function ClaimRow({ claim: c }: { claim: MyClaim }) {
   return (
-    <li className="card flex gap-4 p-4">
+    <li className="flex gap-5 py-5">
       <ItemImage item={{ image_url: c.item_image_url, title: c.item_title }} className="size-20 shrink-0 rounded-lg" />
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`/items/${c.item_id}`} className="font-medium text-slate-900 hover:text-accent">{c.item_title}</Link>
-          <ClaimBadge status={c.status} />
+          <Link href={`/items/${c.item_id}`} className="text-lg font-semibold text-slate-900 decoration-2 underline-offset-4 hover:underline">{c.item_title}</Link>
         </div>
-        <p className="text-xs text-slate-500">{th(c.item_location)} · ส่งเมื่อ {new Date(c.created_at).toLocaleDateString("th-TH", { dateStyle: "medium" })}</p>
+        <p className="text-sm text-slate-600">{th(c.item_location)} · ส่งเมื่อ {new Date(c.created_at).toLocaleDateString("th-TH", { dateStyle: "medium" })}</p>
         {c.status === "rejected" && !c.verified && <p className="text-sm text-slate-600">ตอบคำถามยืนยันไม่ถูกต้อง</p>}
         {c.status === "approved" && c.pickup_code && (
-          <div className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
+          <div className="mt-3 max-w-md overflow-hidden rounded-lg bg-navy p-5 text-white">
             <p>ไปรับที่<b>ห้องปกครอง</b> แสดงรหัสนี้กับบัตรนักเรียน</p>
-            <p className="mt-1 font-mono text-2xl font-bold tracking-[0.2em]" aria-label={`รหัสรับของ ${c.pickup_code.split("").join(" ")}`}>{c.pickup_code}</p>
+            <p className="mt-1 text-5xl font-semibold tracking-[0.12em]" aria-label={`รหัสรับของ ${c.pickup_code.split("").join(" ")}`}>{c.pickup_code}</p>
           </div>
         )}
         {c.status === "approved" && c.finder_email && (

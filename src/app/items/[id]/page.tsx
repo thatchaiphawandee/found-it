@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CalendarDays, Landmark, MapPin, Palette, Pencil, Tag } from "lucide-react";
+import { ArrowLeft, Pencil } from "lucide-react";
 import { ClaimBox } from "@/components/items/ClaimBox";
 import { ClaimReview } from "@/components/items/ClaimReview";
-import { CustodyBadge, ItemImage, StatusBadge, TypeBadge, formatDate, tagNo } from "@/components/items/ItemCard";
+import { ItemImage, TypeBadge, formatDate, statusText } from "@/components/items/ItemCard";
 import { receiveItem } from "@/app/admin/actions";
 import { MatchList } from "@/components/items/MatchList";
 import { getCurrentUser } from "@/lib/auth";
@@ -27,44 +27,38 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
   const matches = item.status === "active" ? findMatches(item, await getMatchCandidates(item)) : [];
 
   const facts = [
-    { icon: Tag, label: "ประเภท", value: th(item.category) },
-    { icon: Palette, label: "สี", value: th(item.color) },
-    { icon: MapPin, label: "สถานที่", value: th(item.location) },
-    { icon: CalendarDays, label: item.type === "lost" ? "วันที่หาย" : "วันที่พบ", value: formatDate(item.event_date) },
+    { label: "ประเภท", value: th(item.category) },
+    { label: "สี", value: th(item.color) },
+    { label: "สถานที่", value: th(item.location) },
+    { label: item.type === "lost" ? "วันที่หาย" : "วันที่พบ", value: formatDate(item.event_date) },
   ];
 
   return (
-    <div className="space-y-8">
-      <Link href="/explore" className="-my-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
+    <div className="space-y-12">
+      <Link href="/explore" className="-mb-8 -mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
         <ArrowLeft className="size-4" aria-hidden /> กลับไปหน้าค้นหา
       </Link>
       {typeof error === "string" && <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800">{error}</p>}
 
-      <article className="card relative grid overflow-hidden md:grid-cols-2">
-        <span className={`absolute inset-x-0 top-0 z-10 h-1.5 ${item.type === "lost" ? "bg-school-pink" : "bg-school-blue"}`} aria-hidden />
-        <div className="p-3 md:pr-0">
-          <ItemImage item={item} className="aspect-[4/3] w-full rounded-xl md:aspect-auto md:h-full md:min-h-80" />
-        </div>
-        <div className="relative space-y-6 p-6 sm:p-8">
-          <span className="tag-hole absolute right-6 top-6 hidden sm:block" aria-hidden />
+      <article className="grid gap-8 md:grid-cols-2 lg:gap-14">
+        <ItemImage item={item} className="aspect-square w-full rounded-lg md:sticky md:top-28 md:self-start" />
+        <div className="space-y-6">
           <div className="space-y-3">
-            <p className="font-mono text-xs tracking-widest text-slate-400">ป้าย {tagNo(item.id)}</p>
-            <div className="flex flex-wrap gap-2"><TypeBadge type={item.type} /><StatusBadge status={item.status} />{item.status === "active" && <CustodyBadge custody={item.custody} />}</div>
-            <h1 className="text-balance text-4xl font-semibold tracking-tight text-slate-900">{item.title}</h1>
-            {item.description && <p className="whitespace-pre-line text-slate-700">{item.description}</p>}
+            <p className="flex items-center gap-3 text-sm font-medium text-slate-700"><TypeBadge type={item.type} />{statusText(item)}</p>
+            <h1 className="text-balance text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900">{item.title}</h1>
+            {item.description && <p className="whitespace-pre-line text-lg text-slate-700">{item.description}</p>}
           </div>
-          <dl className="grid grid-cols-2 gap-4">
+          <dl className="rows">
             {facts.map((f) => (
-              <div key={f.label}>
-                <dt className="flex items-center gap-1 text-xs font-medium text-slate-500"><f.icon className="size-3.5" aria-hidden />{f.label}</dt>
-                <dd className="mt-0.5 text-sm font-medium text-slate-900">{f.value}</dd>
+              <div key={f.label} className="flex justify-between gap-6 py-3">
+                <dt className="text-slate-600">{f.label}</dt>
+                <dd className="text-right font-medium text-slate-900">{f.value}</dd>
               </div>
             ))}
           </dl>
           {atOffice && item.status !== "returned" && item.status !== "closed" && (
-            <div className="flex gap-3 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">
-              <Landmark className="size-5 shrink-0" aria-hidden />
-              <div className="space-y-2">
+            <div className="text-slate-700">
+              <div className="space-y-3">
                 <p>
                   {item.custody === "office"
                     ? "ของชิ้นนี้อยู่ที่ห้องปกครอง"

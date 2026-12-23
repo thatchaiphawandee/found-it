@@ -25,32 +25,32 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
   const pageHref = (p: number) => hrefWith({ page: String(p) });
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       <div>
         <h1 className="text-4xl font-semibold tracking-tight text-slate-900">ค้นหาของ</h1>
-        <p className="mt-1 text-slate-600">รายงานที่เปิดอยู่ {total} รายการ</p>
+        <p className="mt-1 text-slate-600">มีอยู่ {total} รายการ</p>
       </div>
 
       {/* Lost / found switch: plain links keep the other filters and work without JS */}
-      <nav aria-label="ประเภทรายงาน" className="flex gap-2">
+      <nav aria-label="ประเภทรายงาน" className="flex gap-6 border-b border-slate-200">
         {TYPES.map(([value, label]) => (
           <Link
             key={value}
             href={hrefWith({ type: value, page: "" })}
             aria-current={filters.type === value ? "page" : undefined}
-            className={`btn min-h-11 border border-slate-200 bg-surface text-slate-700 shadow-sm hover:bg-slate-100 aria-[current=page]:text-white ${value === "found" ? "aria-[current=page]:border-blue aria-[current=page]:bg-blue" : "aria-[current=page]:border-brand aria-[current=page]:bg-brand"}`}
+            className={`-mb-px inline-flex min-h-11 items-center border-b-4 border-transparent text-lg font-medium text-slate-600 hover:text-slate-900 aria-[current=page]:text-slate-900 ${value === "found" ? "aria-[current=page]:border-school-blue" : value === "lost" ? "aria-[current=page]:border-school-pink" : "aria-[current=page]:border-slate-900"}`}
           >
             {label}
           </Link>
         ))}
       </nav>
 
-      <form className="card space-y-3 p-4" role="search">
+      <form className="space-y-2" role="search">
         <input type="hidden" name="type" value={filters.type} />
         <div className="flex gap-2">
           <label htmlFor="q" className="sr-only">คำค้นหา</label>
-          <input id="q" name="q" defaultValue={filters.q} className="input h-11 text-base" placeholder="เช่น กระบอกน้ำ หูฟัง" />
-          <button className="btn-primary h-11 px-4" type="submit">
+          <input id="q" name="q" defaultValue={filters.q} className="input h-12 text-lg" placeholder="เช่น กระบอกน้ำ หูฟัง" />
+          <button className="btn h-12 bg-navy px-5 text-base text-white hover:bg-[#22356b]" type="submit">
             <Search className="size-5" aria-hidden /><span className="sr-only sm:not-sr-only">ค้นหา</span>
           </button>
         </div>
@@ -58,7 +58,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
         <details open={advanced > 0} className="group">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-slate-700 [&::-webkit-details-marker]:hidden">
             <SlidersHorizontal className="size-4" aria-hidden />
-            ตัวกรองเพิ่ม{advanced > 0 && <span className="rounded-full bg-pink-100 px-2 text-xs text-pink-900">{advanced}</span>}
+            ตัวกรองเพิ่ม{advanced > 0 && <span className="font-semibold text-pink-800">{advanced}</span>}
             <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
           </summary>
           <div className="grid gap-3 pt-2 sm:grid-cols-3">

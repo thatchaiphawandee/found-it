@@ -35,22 +35,28 @@
   --color-sky-700: #0a6aa1;
   --color-sky-800: #0c5683;
   --color-sky-900: #0e476b;
-  /* Warm neutrals: paper and pencil instead of the cold blue-grey default.
-     Every page uses slate-*, so remapping the scale here warms the whole site. */
-  --color-slate-50: #f6f1e9;
-  --color-slate-100: #efe8dc;
-  --color-slate-200: #e4dacb;
-  --color-slate-300: #d1c4b1;
-  --color-slate-400: #a3958a;
-  --color-slate-500: #7a6d63;
-  --color-slate-600: #5c5149;
-  --color-slate-700: #463d37;
-  --color-slate-800: #2e2824;
-  --color-slate-900: #1c1917;
-  /* Depth: a tight contact shadow plus a soft, warm drop. */
-  --shadow-sm: 0 1px 2px rgb(60 40 20 / 0.06), 0 2px 6px -2px rgb(60 40 20 / 0.08);
-  --shadow-md: 0 1px 2px rgb(60 40 20 / 0.06), 0 10px 28px -12px rgb(60 40 20 / 0.28);
-  --shadow-lg: 0 2px 4px rgb(60 40 20 / 0.06), 0 24px 48px -20px rgb(60 40 20 / 0.35);
+  /* Neutrals are tinted with the navy of the school's lettering. Every page uses slate-*. */
+  --color-slate-50: #f4f6fa;
+  --color-slate-100: #e9edf4;
+  --color-slate-200: #d8dee9;
+  --color-slate-300: #b9c2d3;
+  --color-slate-400: #8490a8;
+  --color-slate-500: #5e6b85;
+  --color-slate-600: #46536d;
+  --color-slate-700: #313d58;
+  --color-slate-800: #202c48;
+  --color-slate-900: #14224a;
+  --color-navy: #14224a;
+  /* Small corners everywhere: this is a school desk, not a phone app. */
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
+  /* Shadow is kept for things that really float (the hero search and its photos). */
+  --shadow-sm: 0 1px 2px rgb(20 34 74 / 0.08);
+  --shadow-md: 0 2px 4px rgb(20 34 74 / 0.08), 0 8px 20px -10px rgb(20 34 74 / 0.3);
+  --shadow-lg: 0 2px 6px rgb(20 34 74 / 0.12), 0 22px 40px -16px rgb(20 34 74 / 0.45);
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -58,13 +64,13 @@
    user's choice (light by default, dark, or follow device) before first paint.
    Tailwind colours are CSS variables, so remapping the palette here flips every
    page without dark: classes in components. Grounds come from the allowed dark set. */
-:root { --surface: #fffdf9; --ground: #f6f1e9; --ink: #1c1917; color-scheme: light; }
+:root { --surface: #ffffff; --ground: #ffffff; --ink: #14224a; color-scheme: light; }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface: #1f1f1f;
-  --ground: #131209;
+  --ground: #181818;
   --ink: #f4f1ec;
-  --color-slate-50: #131209;  --color-slate-100: #272727; --color-slate-200: #313131;
+  --color-slate-50: #1f1f1f;  --color-slate-100: #272727; --color-slate-200: #313131;
   --color-slate-300: #45454a; --color-slate-400: #8a8a93; --color-slate-500: #a6a6ae;
   --color-slate-600: #bdbdc4; --color-slate-700: #d6d6db; --color-slate-800: #e6e6ea;
   --color-slate-900: #f4f4f5;
@@ -87,79 +93,45 @@ body {
   @apply bg-ground text-slate-900;
 }
 
+/* Page frame: content sits in the middle column, and .bleed runs edge to edge.
+   A grid, not 100vw, so the scrollbar never causes sideways scrolling. */
+#main {
+  display: grid;
+  grid-template-columns: minmax(1rem, 1fr) minmax(0, 69rem) minmax(1rem, 1fr);
+  align-content: start;
+}
+#main > * { grid-column: 2; width: 100%; }
+#main > .bleed { grid-column: 1 / -1; }
+@media (width >= 40rem) {
+  #main { grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 69rem) minmax(1.5rem, 1fr); }
+}
+
+/* The school flag as a band: pink half, blue half, one hard seam. */
+@utility flag { background: linear-gradient(90deg, var(--color-school-pink) 50%, var(--color-school-blue) 50%); }
+
 /* Shared building blocks, so every page uses the same button, input and card. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,box-shadow,transform] duration-200 hover:-translate-y-px active:translate-y-0 active:scale-[0.98] motion-reduce:hover:translate-y-0 motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0;
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
 }
-/* The primary button: a lit top edge and a pink drop, so it sits above the page. */
 @utility btn-primary {
   @apply btn bg-brand text-white hover:bg-brand-hover;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(80 10 40 / 0.25), 0 8px 18px -8px rgb(229 102 166 / 0.75);
 }
 /* The school's other colour, for anything about a found item. */
 @utility btn-blue {
   @apply btn bg-blue text-white hover:bg-blue-hover;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.25), 0 1px 2px rgb(0 40 70 / 0.25), 0 8px 18px -8px rgb(1 152 220 / 0.75);
-}
-/* Tinted pair for "I lost" / "I found": the crest colours as a soft fill. */
-@utility btn-pink-soft {
-  @apply btn border border-pink-200 bg-pink-50 text-pink-900 shadow-sm hover:border-school-pink hover:bg-pink-100 hover:shadow-md;
-}
-@utility btn-blue-soft {
-  @apply btn border border-sky-200 bg-sky-50 text-sky-900 shadow-sm hover:border-school-blue hover:bg-sky-100 hover:shadow-md;
 }
 @utility btn-secondary {
-  @apply btn border border-slate-200 bg-surface text-slate-800 shadow-sm hover:border-slate-300 hover:shadow-md;
+  @apply btn border border-slate-300 bg-surface text-slate-800 hover:border-slate-500 hover:bg-slate-50;
 }
 @utility input {
-  @apply w-full rounded-xl border border-slate-200 bg-surface px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/15;
-  box-shadow: inset 0 1px 2px rgb(60 40 20 / 0.06);
+  @apply w-full rounded-lg border border-slate-300 bg-surface px-3 py-2 text-base text-slate-900 placeholder:text-slate-500 focus:border-accent focus:outline-none focus:ring-3 focus:ring-accent/20;
 }
 @utility label { @apply mb-1 block text-sm font-medium text-slate-700; }
-@utility card { @apply rounded-2xl border border-slate-200/80 bg-surface shadow-md; }
-
-/* A word marked with the school's pink highlighter. */
-.marker {
-  background-image: linear-gradient(transparent 62%, rgb(229 102 166 / 0.4) 62%, rgb(229 102 166 / 0.4) 92%, transparent 92%);
-  padding-inline: 0.08em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
-:root[data-theme="dark"] .marker {
-  background-image: linear-gradient(transparent 62%, rgb(176 48 111 / 0.6) 62%, rgb(176 48 111 / 0.6) 92%, transparent 92%);
-}
-
-/* The tag's punched hole: shows the page ground through the card. */
-.tag-hole {
-  @apply size-3.5 rounded-full border border-slate-300 bg-ground;
-  box-shadow: inset 0 1px 2px rgb(60 40 20 / 0.25);
-}
-
-/* Perforation between a tag's picture and its text, with notches cut from both edges. */
-@utility tag-tear {
-  position: relative;
-  border-top: 2px dashed var(--color-slate-200);
-  &::before, &::after {
-    content: "";
-    position: absolute;
-    top: -9px;
-    width: 16px;
-    height: 16px;
-    border-radius: 9999px;
-    background: var(--ground);
-    border: 1px solid var(--color-slate-200);
-  }
-  &::before { left: -9px; clip-path: inset(0 0 0 50%); }
-  &::after { right: -9px; clip-path: inset(0 50% 0 0); }
-}
+@utility card { @apply rounded-lg border border-slate-200 bg-surface; }
+/* A list kept like the office's register: ruled lines, no boxes. */
+@utility rows { @apply divide-y divide-slate-200 border-y border-slate-200; }
+@utility chip { @apply inline-block whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-semibold; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
-
-/* Hero entrance, once on load. */
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
-.rise-1 { animation-delay: 80ms; }
-.rise-2 { animation-delay: 160ms; }
-.rise-3 { animation-delay: 240ms; }

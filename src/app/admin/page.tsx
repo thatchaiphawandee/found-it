@@ -12,7 +12,7 @@ import { deleteItem, officeReturn, officeReview, receiveItem, resetAttempts, set
 export const metadata: Metadata = { title: "ผู้ดูแลระบบ" };
 
 const TABS = [
-  { id: "office", label: "ห้องปกครอง" },
+  { id: "office", label: "งานวันนี้" },
   { id: "overview", label: "ภาพรวม" },
   { id: "items", label: "รายงาน" },
   { id: "claims", label: "คำขอ" },
@@ -30,13 +30,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">ผู้ดูแลระบบ</h1>
-        <p className="mt-1 text-slate-600">จัดการรายงาน คำขอ และผู้ใช้ทั้งหมด</p>
+        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">โต๊ะห้องปกครอง</h1>
       </div>
       <nav aria-label="ส่วนของผู้ดูแลระบบ" className="flex gap-1 overflow-x-auto border-b border-slate-200 [scrollbar-width:none]">
         {TABS.map((t) => (
           <Link key={t.id} href={`/admin?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined}
-            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${tab === t.id ? "border-brand text-brand" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
+            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${tab === t.id ? "border-brand text-pink-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
             {t.label}
           </Link>
         ))}
@@ -67,11 +66,11 @@ async function Office({ code }: { code: string }) {
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <dl className="grid flex-1 grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl className="flex flex-wrap gap-x-8 gap-y-2">
           {stats.map((s) => (
-            <div key={s.label} className="card p-4">
-              <dt className="text-sm text-slate-600">{s.label}</dt>
-              <dd className="text-2xl font-semibold text-brand">{s.value}</dd>
+            <div key={s.label} className="flex items-baseline gap-2">
+              <dt className="text-slate-600">{s.label}</dt>
+              <dd className={`text-xl font-semibold ${s.value ? "text-slate-900" : "text-slate-400"}`}>{s.value}</dd>
             </div>
           ))}
         </dl>
@@ -84,14 +83,14 @@ async function Office({ code }: { code: string }) {
         <form className="flex max-w-md gap-2" role="search">
           <input type="hidden" name="tab" value="office" />
           <label htmlFor="code" className="sr-only">รหัสรับของ</label>
-          <input id="code" name="code" defaultValue={code} className="input h-11 font-mono uppercase tracking-widest" placeholder="รหัสรับของ 6 ตัว" maxLength={6} autoComplete="off" />
+          <input id="code" name="code" defaultValue={code} className="input h-11 uppercase" placeholder="รหัสรับของ 6 ตัว" maxLength={6} autoComplete="off" />
           <button className="btn-primary h-11"><Search className="size-4" aria-hidden />หา</button>
           {code && <Link href="/admin?tab=office" className="btn-secondary h-11">ล้าง</Link>}
         </form>
         {handBack.length === 0 ? (
-          <p className="card p-6 text-sm text-slate-600">{code ? `ไม่พบรหัส ${code} ในของที่รอมารับ` : "ยังไม่มีของที่รอมารับ"}</p>
+          <p className="border-y border-slate-200 py-5 text-slate-600">{code ? `ไม่พบรหัส ${code} ในของที่รอมารับ` : "ยังไม่มีของที่รอมารับ"}</p>
         ) : (
-          <ul className="space-y-2">
+          <ul className="rows">
             {handBack.map((c) => (
               <OfficeRow key={c.claim_id} claim={c}>
                 <p className="text-sm">รหัส <b className="font-mono tracking-widest">{c.pickup_code}</b> · ตรวจบัตรนักเรียนให้ตรงกับชื่อก่อนส่งของ</p>
@@ -109,8 +108,8 @@ async function Office({ code }: { code: string }) {
       <section aria-labelledby="review" className="space-y-3">
         <h2 id="review" className="text-xl font-semibold text-slate-900">คำขอรอตรวจ</h2>
         <p className="text-sm text-slate-600">เทียบคำตอบของผู้ขอกับที่ผู้พบตั้งไว้ ถ้าใกล้เคียงกันก็อนุมัติได้ อนุมัติแล้วนักเรียนจะได้รหัสไว้มารับของ</p>
-        {desk.toReview.length === 0 ? <p className="card p-6 text-sm text-slate-600">ไม่มีคำขอรอตรวจ</p> : (
-          <ul className="space-y-2">
+        {desk.toReview.length === 0 ? <p className="border-y border-slate-200 py-5 text-slate-600">ไม่มีคำขอรอตรวจ</p> : (
+          <ul className="rows">
             {desk.toReview.map((c) => (
               <OfficeRow key={c.claim_id} claim={c}>
                 <AnswerCheck claim={c} />
@@ -130,10 +129,10 @@ async function Office({ code }: { code: string }) {
       <section aria-labelledby="incoming" className="space-y-3">
         <h2 id="incoming" className="text-xl font-semibold text-slate-900">รอรับเข้าห้องปกครอง</h2>
         <p className="text-sm text-slate-600">นักเรียนกรอกฟอร์มแล้ว กดรับเข้าเมื่อเห็นของจริงบนโต๊ะ ถ้าไม่มีของมาส่งจริง ลบได้ที่แท็บรายงาน</p>
-        {desk.incoming.length === 0 ? <p className="card p-6 text-sm text-slate-600">ไม่มีของรอรับเข้า</p> : (
-          <ul className="space-y-2">
+        {desk.incoming.length === 0 ? <p className="border-y border-slate-200 py-5 text-slate-600">ไม่มีของรอรับเข้า</p> : (
+          <ul className="rows">
             {desk.incoming.map((it) => (
-              <li key={it.id} className="card flex flex-wrap items-center gap-4 p-4">
+              <li key={it.id} className="flex flex-wrap items-center gap-4 py-4">
                 <ItemImage item={it} className="size-16 shrink-0 rounded-lg" />
                 <div className="min-w-0 flex-1">
                   <Link href={`/items/${it.id}`} className="font-medium text-slate-900 hover:text-accent">{it.title}</Link>
@@ -159,8 +158,8 @@ function AnswerCheck({ claim: c }: { claim: OfficeClaim }) {
     <div className="space-y-1 rounded-lg border border-slate-200 p-3 text-sm">
       <p>
         {c.verified
-          ? <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-900">ตอบตรง</span>
-          : <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">ตอบไม่ตรง ตรวจเพิ่มตอนมารับ</span>}
+          ? <span className="chip bg-emerald-100 text-emerald-900">ตอบตรง</span>
+          : <span className="chip bg-amber-100 text-amber-900">ตอบไม่ตรง ตรวจเพิ่มตอนมารับ</span>}
       </p>
       {c.secret_question && <p className="text-slate-600">คำถาม: {c.secret_question}</p>}
       <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
@@ -173,12 +172,12 @@ function AnswerCheck({ claim: c }: { claim: OfficeClaim }) {
 
 function OfficeRow({ claim: c, children }: { claim: OfficeClaim; children: React.ReactNode }) {
   return (
-    <li className="card flex flex-wrap items-start gap-4 p-4">
+    <li className="flex flex-wrap items-start gap-4 py-5">
       <ItemImage item={{ image_url: c.item_image_url, title: c.item_title }} className="size-16 shrink-0 rounded-lg" />
       <div className="min-w-0 flex-1 space-y-2">
         <div>
           <Link href={`/items/${c.item_id}`} className="font-medium text-slate-900 hover:text-accent">{c.item_title}</Link>
-          {c.custody === "office_pending" && <span className="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">ยังไม่รับเข้า</span>}
+          {c.custody === "office_pending" && <span className="ml-2 chip bg-amber-100 text-amber-900">ยังไม่รับเข้า</span>}
           <p className="text-sm text-slate-700">{c.claimant_name || "ผู้ใช้"} <span className="text-slate-500">({c.claimant_email})</span></p>
           <p className="text-xs text-slate-500">ขอเมื่อ {when(c.claimed_at)}</p>
         </div>
@@ -199,11 +198,11 @@ async function Overview() {
   ];
   return (
     <div className="space-y-8">
-      <section aria-label="สถิติ" className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+      <section aria-label="สถิติ" className="rows max-w-md">
         {cards.map((c) => (
-          <div key={c.label} className="card p-5">
-            <p className="text-sm text-slate-600">{c.label}</p>
-            <p className="mt-1 text-4xl font-semibold tracking-tight text-slate-900">{c.value}</p>
+          <div key={c.label} className="flex items-baseline justify-between py-3">
+            <p className="text-slate-600">{c.label}</p>
+            <p className="text-xl font-semibold tabular-nums text-slate-900">{c.value}</p>
           </div>
         ))}
       </section>
@@ -211,10 +210,10 @@ async function Overview() {
       <section className="space-y-3">
         <h2 className="text-xl font-semibold text-slate-900">กิจกรรมน่าสงสัย</h2>
         <p className="text-sm text-slate-600">ผู้ใช้ที่ตอบคำถามยืนยันผิดตั้งแต่ 2 ครั้งขึ้นไปกับของชิ้นเดียวกัน อาจเป็นคนเดาสุ่ม หรือเจ้าของตัวจริงที่จำไม่ได้ ถ้าตรวจสอบแล้วว่าเป็นเจ้าของจริง ให้รีเซ็ตเพื่อให้ตอบใหม่ได้</p>
-        {suspicious.length === 0 ? <p className="card p-6 text-sm text-slate-600">ไม่พบกิจกรรมน่าสงสัย</p> : (
-          <ul className="space-y-2">
+        {suspicious.length === 0 ? <p className="border-y border-slate-200 py-5 text-slate-600">ไม่พบกิจกรรมน่าสงสัย</p> : (
+          <ul className="rows">
             {suspicious.map(({ claim: c, wrong }) => (
-              <li key={`${c.claimant_id}:${c.item_id}`} className="card flex flex-wrap items-center justify-between gap-3 p-4">
+              <li key={`${c.claimant_id}:${c.item_id}`} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div className="text-sm">
                   <p className="font-medium text-slate-900">{c.claimant?.full_name || "ผู้ใช้"} <span className="font-normal text-slate-500">({c.claimant?.email})</span></p>
                   <p className="text-slate-600">ตอบผิด {wrong} ครั้ง · <Link href={`/items/${c.item_id}`} className="text-accent hover:underline">{c.item?.title}</Link></p>
@@ -246,15 +245,15 @@ async function Items({ status }: { status: string }) {
       <div className="flex flex-wrap gap-2">
         {filters.map(([v, label]) => (
           <Link key={v} href={`/admin?tab=items${v ? `&status=${v}` : ""}`}
-            className={`rounded-full px-3 py-1 text-sm ${status === v ? "bg-brand text-white" : "bg-surface text-slate-700 ring-1 ring-slate-300 hover:bg-slate-50"}`}>
+            className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium ${status === v ? "bg-navy text-white" : "text-slate-700 hover:bg-slate-100"}`}>
             {label}
           </Link>
         ))}
       </div>
-      {items.length === 0 ? <p className="card p-6 text-sm text-slate-600">ไม่มีรายงาน</p> : (
-        <ul className="space-y-2">
+      {items.length === 0 ? <p className="border-y border-slate-200 py-5 text-slate-600">ไม่มีรายงาน</p> : (
+        <ul className="rows">
           {items.map((item) => (
-            <li key={item.id} className="card flex flex-wrap items-center justify-between gap-3 p-4">
+            <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
               <div className="min-w-0 space-y-1">
                 <div className="flex flex-wrap items-center gap-2"><TypeBadge type={item.type} /><StatusBadge status={item.status} /></div>
                 <Link href={`/items/${item.id}`} className="block truncate font-medium text-slate-900 hover:text-accent">{item.title}</Link>
@@ -293,11 +292,11 @@ async function Claims() {
 }
 
 function ClaimTable({ claims }: { claims: AdminClaim[] }) {
-  if (claims.length === 0) return <p className="card p-6 text-sm text-slate-600">ยังไม่มีคำขอ</p>;
+  if (claims.length === 0) return <p className="border-y border-slate-200 py-5 text-slate-600">ยังไม่มีคำขอ</p>;
   return (
-    <ul className="space-y-2">
+    <ul className="rows">
       {claims.map((c) => (
-        <li key={c.id} className="card flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
+        <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm">
           <div className="min-w-0">
             <Link href={`/items/${c.item_id}`} className="font-medium text-slate-900 hover:text-accent">{c.item?.title ?? "รายงานที่ถูกลบ"}</Link>
             <p className="text-slate-600">{c.claimant?.full_name || "ผู้ใช้"} · {c.verified ? "ตอบถูก" : "ตอบผิด"} · {when(c.created_at)}</p>
@@ -312,11 +311,11 @@ function ClaimTable({ claims }: { claims: AdminClaim[] }) {
 async function Users({ adminId }: { adminId: string }) {
   const users = await getAdminUsers();
   return (
-    <ul className="space-y-2">
+    <ul className="rows">
       {users.map((u) => (
-        <li key={u.id} className="card flex flex-wrap items-center justify-between gap-3 p-4 text-sm">
+        <li key={u.id} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm">
           <div className="min-w-0">
-            <p className="font-medium text-slate-900">{u.full_name || "ไม่ระบุชื่อ"} {u.role === "admin" && <span className="ml-1 rounded-full bg-brand px-2 py-0.5 text-xs text-white">ผู้ดูแล</span>}</p>
+            <p className="font-medium text-slate-900">{u.full_name || "ไม่ระบุชื่อ"} {u.role === "admin" && <span className="ml-1 chip bg-brand text-white">ผู้ดูแล</span>}</p>
             <p className="break-all text-slate-600">{u.email} · สมัคร {new Date(u.created_at).toLocaleDateString("th-TH", { dateStyle: "medium" })}</p>
           </div>
           {u.id !== adminId && (
