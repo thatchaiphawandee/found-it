@@ -27,7 +27,7 @@ export default async function MyClaimsPage() {
 
       {claims.length === 0 && (
         <div className="border-y border-slate-200 py-8 text-slate-600">
-          ยังไม่มีคำขอ ถ้าเจอของของคุณใน <Link href="/explore?type=found" className="font-medium underline underline-offset-4">รายการของที่พบ</Link> กด “นี่คือของของฉัน” ได้เลย
+          ยังไม่มีคำขอ ถ้าเจอของของคุณใน <Link href="/explore?type=found" className="font-medium text-accent underline underline-offset-4">รายการของที่พบ</Link> กด “นี่คือของของฉัน” ได้เลย
         </div>
       )}
 
@@ -56,7 +56,7 @@ function ClaimRow({ claim: c }: { claim: MyClaim }) {
         <p className="text-sm text-slate-600">{th(c.item_location)} · ส่งเมื่อ {new Date(c.created_at).toLocaleDateString("th-TH", { dateStyle: "medium" })}</p>
         {c.status === "rejected" && !c.verified && <p className="text-sm text-slate-600">ตอบคำถามยืนยันไม่ถูกต้อง</p>}
         {c.status === "approved" && c.pickup_code && (
-          <div className="mt-3 max-w-md rounded-lg bg-slate-100 p-6 text-slate-900">
+          <div className="mt-3 max-w-md rounded-lg bg-sky-100 p-6 text-sky-900">
             <p>ไปรับที่<b>ห้องปกครอง</b> แสดงรหัสนี้กับบัตรนักเรียน</p>
             <p className="mt-1 text-5xl font-medium tracking-[0.12em]" aria-label={`รหัสรับของ ${c.pickup_code.split("").join(" ")}`}>{c.pickup_code}</p>
           </div>

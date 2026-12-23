@@ -35,7 +35,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
       <nav aria-label="ส่วนของผู้ดูแลระบบ" className="flex gap-1 overflow-x-auto border-b border-slate-200 [scrollbar-width:none]">
         {TABS.map((t) => (
           <Link key={t.id} href={`/admin?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined}
-            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${tab === t.id ? "border-slate-900 text-slate-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
+            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${tab === t.id ? "border-brand text-slate-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
             {t.label}
           </Link>
         ))}
@@ -216,7 +216,7 @@ async function Overview() {
               <li key={`${c.claimant_id}:${c.item_id}`} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div className="text-sm">
                   <p className="font-medium text-slate-900">{c.claimant?.full_name || "ผู้ใช้"} <span className="font-normal text-slate-500">({c.claimant?.email})</span></p>
-                  <p className="text-slate-600">ตอบผิด {wrong} ครั้ง · <Link href={`/items/${c.item_id}`} className="underline underline-offset-4">{c.item?.title}</Link></p>
+                  <p className="text-slate-600">ตอบผิด {wrong} ครั้ง · <Link href={`/items/${c.item_id}`} className="text-accent underline underline-offset-4">{c.item?.title}</Link></p>
                 </div>
                 <form action={resetAttempts}>
                   <input type="hidden" name="claimant_id" value={c.claimant_id} />

@@ -23,7 +23,7 @@ export default async function MyItemsPage() {
 
       {rows.length === 0 ? (
         <div className="border-y border-slate-200 py-8 text-slate-600">
-          คุณยังไม่ได้แจ้งของ <Link href="/report" className="font-medium underline underline-offset-4">แจ้งของชิ้นแรก</Link>
+          คุณยังไม่ได้แจ้งของ <Link href="/report" className="font-medium text-accent underline underline-offset-4">แจ้งของชิ้นแรก</Link>
         </div>
       ) : (
         <ul className="rows">

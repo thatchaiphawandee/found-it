@@ -9,13 +9,14 @@
 
 /* Not inline: utilities then read these as CSS variables, so dark mode below can remap them. */
 @theme {
-  /* School crest colours. Used only as the small mark that tells lost (pink) from found (blue),
-     the question mark in the headline, and "new" notifications. Everything else is black on white. */
+  /* School crest colours: pink #E566A6 for lost, blue #0198DC for found, on a white page.
+     They are too light for small text, so buttons and links use deeper shades (all pass 4.5:1);
+     the crest colours themselves are for the headline, marks and tints. */
   --color-brand: #c63d84;
   --color-brand-hover: #b0306f;
   --color-blue: #0077b6;
   --color-blue-hover: #0a6aa1;
-  --color-accent: #111111;
+  --color-accent: #0a6aa1;
   --color-school-pink: #e566a6;
   --color-school-blue: #0198dc;
   --color-pink-50: #fdf0f7;
@@ -34,7 +35,7 @@
   --color-sky-700: #0a6aa1;
   --color-sky-800: #0c5683;
   --color-sky-900: #0e476b;
-  /* Plain greys. The page is black on white; colour comes from people's photos. */
+  /* Plain greys, so the only colours on the page are the school's pink and blue. */
   --color-slate-50: #f6f6f6;
   --color-slate-100: #f0f0f0;
   --color-slate-200: #e4e4e4;
@@ -45,11 +46,11 @@
   --color-slate-700: #3d3d3d;
   --color-slate-800: #262626;
   --color-slate-900: #111111;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 3px;
-  --radius-2xl: 3px;
-  --radius-3xl: 3px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-3xl: 24px;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -75,8 +76,8 @@
   --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0; --color-emerald-900: #d1fae5;
   --color-amber-50: #2e2309; --color-amber-100: #3d2e0b; --color-amber-900: #fde68a;
   --color-red-50: #2f1414;   --color-red-700: #fca5a5;   --color-red-800: #fecaca;
-  /* Links and focus rings follow the text colour */
-  --color-accent: #f4f4f5;
+  /* Links and focus rings need a lighter blue on dark grounds */
+  --color-accent: #74cbee;
 }
 
 body {
@@ -102,7 +103,11 @@ body {
   @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-slate-900 text-ground hover:bg-slate-700;
+  @apply btn bg-brand text-white hover:bg-brand-hover;
+}
+/* The school's other colour, for anything about a found item. */
+@utility btn-blue {
+  @apply btn bg-blue text-white hover:bg-blue-hover;
 }
 @utility btn-secondary {
   @apply btn border border-slate-300 bg-surface text-slate-800 hover:border-slate-500 hover:bg-slate-50;

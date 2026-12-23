@@ -8,7 +8,7 @@ import type { ClaimStatus, Custody, Item, ItemStatus, ItemType } from "@/types/d
 
 // Pink = lost, blue = found. The only place the school colours carry meaning.
 export function TypeMark({ type }: { type: ItemType }) {
-  return <span className={`mr-2 inline-block size-2 ${type === "lost" ? "bg-school-pink" : "bg-school-blue"}`} aria-hidden />;
+  return <span className={`mr-2 inline-block size-2 rounded-full ${type === "lost" ? "bg-school-pink" : "bg-school-blue"}`} aria-hidden />;
 }
 
 export function TypeBadge({ type }: { type: ItemType }) {
@@ -49,12 +49,12 @@ const CATEGORY_ICON: Record<string, LucideIcon> = {
   "Sports gear": Dumbbell,
 };
 
-// No photo: the category as one thin line drawing on grey.
-export function ItemImage({ item, className }: { item: Pick<Item, "image_url" | "title"> & Partial<Pick<Item, "category">>; className: string }) {
+// No photo: the category as one thin line drawing, on pink for lost and blue for found.
+export function ItemImage({ item, className }: { item: Pick<Item, "image_url" | "title"> & Partial<Pick<Item, "category" | "type">>; className: string }) {
   if (!item.image_url) {
     const Icon = (item.category && CATEGORY_ICON[item.category]) || Package;
     return (
-      <div className={`flex items-center justify-center bg-slate-100 text-slate-500 ${className}`}>
+      <div className={`flex items-center justify-center ${item.type === "lost" ? "bg-pink-100 text-pink-800" : "bg-sky-100 text-sky-800"} ${className}`}>
         <Icon className="size-[34%] [&_*]:[vector-effect:non-scaling-stroke]" strokeWidth={1.25} aria-hidden />
       </div>
     );
@@ -94,8 +94,8 @@ const place = (item: Item) => (
 export function ItemCard({ item }: { item: Item }) {
   const status = statusText(item);
   return (
-    <Link href={`/items/${item.id}`} className="group block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
-      <div className="aspect-square overflow-hidden rounded-lg">
+    <Link href={`/items/${item.id}`} className="group block rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent">
+      <div className="aspect-square overflow-hidden rounded-3xl">
         <ItemImage item={item} className="size-full transition-transform duration-500 group-hover:scale-[1.02] motion-reduce:group-hover:scale-100" />
       </div>
       <h3 className="mt-4 text-pretty font-medium leading-snug text-slate-900 underline-offset-4 group-hover:underline">{item.title}</h3>

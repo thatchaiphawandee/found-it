@@ -13,7 +13,7 @@ export function ClaimBox({ itemId, question, attemptsLeft }: { itemId: string; q
   }
 
   return (
-    <form action={action} className="space-y-4 rounded-lg bg-slate-50 p-5">
+    <form action={action} className="space-y-4 rounded-lg bg-sky-50 p-5">
       <input type="hidden" name="item_id" value={itemId} />
       <h2 className="text-xl font-medium text-slate-900">
         นี่คือของของฉัน

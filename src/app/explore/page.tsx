@@ -38,7 +38,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
             key={value}
             href={hrefWith({ type: value, page: "" })}
             aria-current={filters.type === value ? "page" : undefined}
-            className={`-mb-px inline-flex min-h-11 items-center border-b border-transparent text-slate-500 hover:text-slate-900 aria-[current=page]:border-slate-900 aria-[current=page]:text-slate-900`}
+            className={`-mb-px inline-flex min-h-11 items-center border-b-2 border-transparent text-slate-500 hover:text-slate-900 aria-[current=page]:text-slate-900 ${value === "lost" ? "aria-[current=page]:border-school-pink" : value === "found" ? "aria-[current=page]:border-school-blue" : "aria-[current=page]:border-slate-900"}`}
           >
             {label}
           </Link>
@@ -73,7 +73,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
         </details>
       </form>
 
-      <ItemGrid items={items} empty={<>ไม่พบของที่ตรงกับตัวกรอง <Link href="/report" className="font-medium underline underline-offset-4">แจ้งของ</Link></>} />
+      <ItemGrid items={items} empty={<>ไม่พบของที่ตรงกับตัวกรอง <Link href="/report" className="font-medium text-accent underline underline-offset-4">แจ้งของ</Link></>} />
 
       {pages > 1 && (
         <nav aria-label="หน้า" className="flex items-center justify-center gap-3 text-sm">

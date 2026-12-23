@@ -41,7 +41,7 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
       {typeof error === "string" && <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800">{error}</p>}
 
       <article className="grid gap-8 md:grid-cols-2 lg:gap-14">
-        <ItemImage item={item} className="aspect-square w-full rounded-lg md:sticky md:top-28 md:self-start" />
+        <ItemImage item={item} className="aspect-square w-full rounded-3xl md:sticky md:top-28 md:self-start" />
         <div className="space-y-6">
           <div className="space-y-3">
             <p className="flex items-center gap-3 text-sm font-medium text-slate-700"><TypeBadge type={item.type} />{statusText(item)}</p>
