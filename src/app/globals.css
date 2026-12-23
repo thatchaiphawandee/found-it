@@ -9,14 +9,13 @@
 
 /* Not inline: utilities then read these as CSS variables, so dark mode below can remap them. */
 @theme {
-  /* Suankularb Wittayalai colours, taken from the school crest: pink #E566A6 and blue #0198DC.
-     Both are too light for text, so buttons and links use deeper shades of the same hues
-     (all pass 4.5:1); the crest colours themselves are for stripes, marks and bands. */
+  /* School crest colours. Used only as the small mark that tells lost (pink) from found (blue),
+     the question mark in the headline, and "new" notifications. Everything else is black on white. */
   --color-brand: #c63d84;
   --color-brand-hover: #b0306f;
   --color-blue: #0077b6;
   --color-blue-hover: #0a6aa1;
-  --color-accent: #0a6aa1;
+  --color-accent: #111111;
   --color-school-pink: #e566a6;
   --color-school-blue: #0198dc;
   --color-pink-50: #fdf0f7;
@@ -35,28 +34,22 @@
   --color-sky-700: #0a6aa1;
   --color-sky-800: #0c5683;
   --color-sky-900: #0e476b;
-  /* Neutrals are tinted with the navy of the school's lettering. Every page uses slate-*. */
-  --color-slate-50: #f4f6fa;
-  --color-slate-100: #e9edf4;
-  --color-slate-200: #d8dee9;
-  --color-slate-300: #b9c2d3;
-  --color-slate-400: #8490a8;
-  --color-slate-500: #5e6b85;
-  --color-slate-600: #46536d;
-  --color-slate-700: #313d58;
-  --color-slate-800: #202c48;
-  --color-slate-900: #14224a;
-  --color-navy: #14224a;
-  /* Small corners everywhere: this is a school desk, not a phone app. */
-  --radius-md: 4px;
-  --radius-lg: 6px;
-  --radius-xl: 6px;
-  --radius-2xl: 8px;
-  --radius-3xl: 8px;
-  /* Shadow is kept for things that really float (the hero search and its photos). */
-  --shadow-sm: 0 1px 2px rgb(20 34 74 / 0.08);
-  --shadow-md: 0 2px 4px rgb(20 34 74 / 0.08), 0 8px 20px -10px rgb(20 34 74 / 0.3);
-  --shadow-lg: 0 2px 6px rgb(20 34 74 / 0.12), 0 22px 40px -16px rgb(20 34 74 / 0.45);
+  /* Plain greys. The page is black on white; colour comes from people's photos. */
+  --color-slate-50: #f6f6f6;
+  --color-slate-100: #f0f0f0;
+  --color-slate-200: #e4e4e4;
+  --color-slate-300: #cfcfcf;
+  --color-slate-400: #949494;
+  --color-slate-500: #6e6e6e;
+  --color-slate-600: #595959;
+  --color-slate-700: #3d3d3d;
+  --color-slate-800: #262626;
+  --color-slate-900: #111111;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 3px;
+  --radius-3xl: 3px;
   --default-transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -64,7 +57,7 @@
    user's choice (light by default, dark, or follow device) before first paint.
    Tailwind colours are CSS variables, so remapping the palette here flips every
    page without dark: classes in components. Grounds come from the allowed dark set. */
-:root { --surface: #ffffff; --ground: #ffffff; --ink: #14224a; color-scheme: light; }
+:root { --surface: #ffffff; --ground: #ffffff; --ink: #111111; color-scheme: light; }
 :root[data-theme="dark"] {
   color-scheme: dark;
   --surface: #1f1f1f;
@@ -82,11 +75,8 @@
   --color-emerald-700: #6ee7b7; --color-emerald-800: #a7f3d0; --color-emerald-900: #d1fae5;
   --color-amber-50: #2e2309; --color-amber-100: #3d2e0b; --color-amber-900: #fde68a;
   --color-red-50: #2f1414;   --color-red-700: #fca5a5;   --color-red-800: #fecaca;
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
-  --shadow-md: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -12px rgb(0 0 0 / 0.7);
-  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.4), 0 24px 48px -20px rgb(0 0 0 / 0.8);
-  /* Links and focus rings need a lighter sky on dark grounds */
-  --color-accent: #74cbee;
+  /* Links and focus rings follow the text colour */
+  --color-accent: #f4f4f5;
 }
 
 body {
@@ -106,19 +96,13 @@ body {
   #main { grid-template-columns: minmax(1.5rem, 1fr) minmax(0, 69rem) minmax(1.5rem, 1fr); }
 }
 
-/* The school flag as a band: pink half, blue half, one hard seam. */
-@utility flag { background: linear-gradient(90deg, var(--color-school-pink) 50%, var(--color-school-blue) 50%); }
 
 /* Shared building blocks, so every page uses the same button, input and card. */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
+  @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg px-4 py-2 text-sm font-medium transition-[color,background-color,border-color,transform] duration-200 active:scale-[0.98] motion-reduce:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60;
 }
 @utility btn-primary {
-  @apply btn bg-brand text-white hover:bg-brand-hover;
-}
-/* The school's other colour, for anything about a found item. */
-@utility btn-blue {
-  @apply btn bg-blue text-white hover:bg-blue-hover;
+  @apply btn bg-slate-900 text-ground hover:bg-slate-700;
 }
 @utility btn-secondary {
   @apply btn border border-slate-300 bg-surface text-slate-800 hover:border-slate-500 hover:bg-slate-50;
@@ -130,7 +114,7 @@ body {
 @utility card { @apply rounded-lg border border-slate-200 bg-surface; }
 /* A list kept like the office's register: ruled lines, no boxes. */
 @utility rows { @apply divide-y divide-slate-200 border-y border-slate-200; }
-@utility chip { @apply inline-block whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-semibold; }
+@utility chip { @apply inline-block whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }

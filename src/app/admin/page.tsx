@@ -30,12 +30,12 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">โต๊ะห้องปกครอง</h1>
+        <h1 className="text-4xl font-medium tracking-tight text-slate-900">โต๊ะห้องปกครอง</h1>
       </div>
       <nav aria-label="ส่วนของผู้ดูแลระบบ" className="flex gap-1 overflow-x-auto border-b border-slate-200 [scrollbar-width:none]">
         {TABS.map((t) => (
           <Link key={t.id} href={`/admin?tab=${t.id}`} aria-current={tab === t.id ? "page" : undefined}
-            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${tab === t.id ? "border-brand text-pink-800" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
+            className={`whitespace-nowrap border-b-2 px-4 py-2 text-sm font-medium ${tab === t.id ? "border-slate-900 text-slate-900" : "border-transparent text-slate-600 hover:text-slate-900"}`}>
             {t.label}
           </Link>
         ))}
@@ -70,7 +70,7 @@ async function Office({ code }: { code: string }) {
           {stats.map((s) => (
             <div key={s.label} className="flex items-baseline gap-2">
               <dt className="text-slate-600">{s.label}</dt>
-              <dd className={`text-xl font-semibold ${s.value ? "text-slate-900" : "text-slate-400"}`}>{s.value}</dd>
+              <dd className={`text-xl font-medium ${s.value ? "text-slate-900" : "text-slate-400"}`}>{s.value}</dd>
             </div>
           ))}
         </dl>
@@ -79,7 +79,7 @@ async function Office({ code }: { code: string }) {
 
       {/* 1. Hand back: the most common thing at the desk, so it comes first */}
       <section aria-labelledby="handback" className="space-y-3">
-        <h2 id="handback" className="text-xl font-semibold text-slate-900">คืนของ</h2>
+        <h2 id="handback" className="text-xl font-medium text-slate-900">คืนของ</h2>
         <form className="flex max-w-md gap-2" role="search">
           <input type="hidden" name="tab" value="office" />
           <label htmlFor="code" className="sr-only">รหัสรับของ</label>
@@ -106,7 +106,7 @@ async function Office({ code }: { code: string }) {
 
       {/* 2. Claims to check */}
       <section aria-labelledby="review" className="space-y-3">
-        <h2 id="review" className="text-xl font-semibold text-slate-900">คำขอรอตรวจ</h2>
+        <h2 id="review" className="text-xl font-medium text-slate-900">คำขอรอตรวจ</h2>
         <p className="text-sm text-slate-600">เทียบคำตอบของผู้ขอกับที่ผู้พบตั้งไว้ ถ้าใกล้เคียงกันก็อนุมัติได้ อนุมัติแล้วนักเรียนจะได้รหัสไว้มารับของ</p>
         {desk.toReview.length === 0 ? <p className="border-y border-slate-200 py-5 text-slate-600">ไม่มีคำขอรอตรวจ</p> : (
           <ul className="rows">
@@ -127,7 +127,7 @@ async function Office({ code }: { code: string }) {
 
       {/* 3. Items students say they brought */}
       <section aria-labelledby="incoming" className="space-y-3">
-        <h2 id="incoming" className="text-xl font-semibold text-slate-900">รอรับเข้าห้องปกครอง</h2>
+        <h2 id="incoming" className="text-xl font-medium text-slate-900">รอรับเข้าห้องปกครอง</h2>
         <p className="text-sm text-slate-600">นักเรียนกรอกฟอร์มแล้ว กดรับเข้าเมื่อเห็นของจริงบนโต๊ะ ถ้าไม่มีของมาส่งจริง ลบได้ที่แท็บรายงาน</p>
         {desk.incoming.length === 0 ? <p className="border-y border-slate-200 py-5 text-slate-600">ไม่มีของรอรับเข้า</p> : (
           <ul className="rows">
@@ -158,7 +158,7 @@ function AnswerCheck({ claim: c }: { claim: OfficeClaim }) {
     <div className="space-y-1 rounded-lg border border-slate-200 p-3 text-sm">
       <p>
         {c.verified
-          ? <span className="chip bg-emerald-100 text-emerald-900">ตอบตรง</span>
+          ? <span className="chip bg-slate-100 text-slate-900">ตอบตรง</span>
           : <span className="chip bg-amber-100 text-amber-900">ตอบไม่ตรง ตรวจเพิ่มตอนมารับ</span>}
       </p>
       {c.secret_question && <p className="text-slate-600">คำถาม: {c.secret_question}</p>}
@@ -202,13 +202,13 @@ async function Overview() {
         {cards.map((c) => (
           <div key={c.label} className="flex items-baseline justify-between py-3">
             <p className="text-slate-600">{c.label}</p>
-            <p className="text-xl font-semibold tabular-nums text-slate-900">{c.value}</p>
+            <p className="text-xl font-medium tabular-nums text-slate-900">{c.value}</p>
           </div>
         ))}
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-slate-900">กิจกรรมน่าสงสัย</h2>
+        <h2 className="text-xl font-medium text-slate-900">กิจกรรมน่าสงสัย</h2>
         <p className="text-sm text-slate-600">ผู้ใช้ที่ตอบคำถามยืนยันผิดตั้งแต่ 2 ครั้งขึ้นไปกับของชิ้นเดียวกัน อาจเป็นคนเดาสุ่ม หรือเจ้าของตัวจริงที่จำไม่ได้ ถ้าตรวจสอบแล้วว่าเป็นเจ้าของจริง ให้รีเซ็ตเพื่อให้ตอบใหม่ได้</p>
         {suspicious.length === 0 ? <p className="border-y border-slate-200 py-5 text-slate-600">ไม่พบกิจกรรมน่าสงสัย</p> : (
           <ul className="rows">
@@ -216,7 +216,7 @@ async function Overview() {
               <li key={`${c.claimant_id}:${c.item_id}`} className="flex flex-wrap items-center justify-between gap-3 py-4">
                 <div className="text-sm">
                   <p className="font-medium text-slate-900">{c.claimant?.full_name || "ผู้ใช้"} <span className="font-normal text-slate-500">({c.claimant?.email})</span></p>
-                  <p className="text-slate-600">ตอบผิด {wrong} ครั้ง · <Link href={`/items/${c.item_id}`} className="text-accent hover:underline">{c.item?.title}</Link></p>
+                  <p className="text-slate-600">ตอบผิด {wrong} ครั้ง · <Link href={`/items/${c.item_id}`} className="underline underline-offset-4">{c.item?.title}</Link></p>
                 </div>
                 <form action={resetAttempts}>
                   <input type="hidden" name="claimant_id" value={c.claimant_id} />
@@ -230,7 +230,7 @@ async function Overview() {
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-xl font-semibold text-slate-900">กิจกรรมล่าสุด</h2>
+        <h2 className="text-xl font-medium text-slate-900">กิจกรรมล่าสุด</h2>
         <ClaimTable claims={claims} />
       </section>
     </div>
@@ -245,7 +245,7 @@ async function Items({ status }: { status: string }) {
       <div className="flex flex-wrap gap-2">
         {filters.map(([v, label]) => (
           <Link key={v} href={`/admin?tab=items${v ? `&status=${v}` : ""}`}
-            className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium ${status === v ? "bg-navy text-white" : "text-slate-700 hover:bg-slate-100"}`}>
+            className={`inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium ${status === v ? "bg-slate-900 text-ground" : "text-slate-700 hover:bg-slate-100"}`}>
             {label}
           </Link>
         ))}
@@ -315,7 +315,7 @@ async function Users({ adminId }: { adminId: string }) {
       {users.map((u) => (
         <li key={u.id} className="flex flex-wrap items-center justify-between gap-3 py-4 text-sm">
           <div className="min-w-0">
-            <p className="font-medium text-slate-900">{u.full_name || "ไม่ระบุชื่อ"} {u.role === "admin" && <span className="ml-1 chip bg-brand text-white">ผู้ดูแล</span>}</p>
+            <p className="font-medium text-slate-900">{u.full_name || "ไม่ระบุชื่อ"} {u.role === "admin" && <span className="ml-1 chip bg-slate-100 text-slate-900">ผู้ดูแล</span>}</p>
             <p className="break-all text-slate-600">{u.email} · สมัคร {new Date(u.created_at).toLocaleDateString("th-TH", { dateStyle: "medium" })}</p>
           </div>
           {u.id !== adminId && (
@@ -336,7 +336,7 @@ async function Settings() {
   return (
     <section className="card max-w-xl space-y-4 p-6">
       <div>
-        <h2 className="text-lg font-semibold text-slate-900">จำกัดการสมัครด้วยอีเมลโรงเรียน</h2>
+        <h2 className="text-lg font-medium text-slate-900">จำกัดการสมัครด้วยอีเมลโรงเรียน</h2>
         <p className="mt-1 text-sm text-slate-600">ใส่โดเมนอีเมลของโรงเรียน เช่น <code>school.ac.th</code> แล้วจะสมัครได้เฉพาะอีเมลนั้น เว้นว่างเพื่อให้ทุกอีเมลสมัครได้ ฐานข้อมูลเป็นตัวบังคับกฎนี้ จึงข้ามจากหน้าเว็บไม่ได้</p>
       </div>
       <form action={setDomain} className="flex flex-wrap gap-2">

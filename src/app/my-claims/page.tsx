@@ -22,12 +22,12 @@ export default async function MyClaimsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">คำขอของฉัน</h1>
+        <h1 className="text-4xl font-medium tracking-tight text-slate-900">คำขอของฉัน</h1>
       </div>
 
       {claims.length === 0 && (
         <div className="border-y border-slate-200 py-8 text-slate-600">
-          ยังไม่มีคำขอ ถ้าเจอของของคุณใน <Link href="/explore?type=found" className="font-medium text-accent hover:underline">รายการของที่พบ</Link> กด “นี่คือของของฉัน” ได้เลย
+          ยังไม่มีคำขอ ถ้าเจอของของคุณใน <Link href="/explore?type=found" className="font-medium underline underline-offset-4">รายการของที่พบ</Link> กด “นี่คือของของฉัน” ได้เลย
         </div>
       )}
 
@@ -36,7 +36,7 @@ export default async function MyClaimsPage() {
         if (list.length === 0) return null;
         return (
           <section key={status} className="space-y-3">
-            <h2 className="text-xl font-semibold text-slate-900">{title}</h2>
+            <h2 className="text-xl font-medium text-slate-900">{title}</h2>
             <ul className="rows">{list.map((c) => <ClaimRow key={c.id} claim={c} />)}</ul>
           </section>
         );
@@ -51,18 +51,18 @@ function ClaimRow({ claim: c }: { claim: MyClaim }) {
       <ItemImage item={{ image_url: c.item_image_url, title: c.item_title }} className="size-20 shrink-0 rounded-lg" />
       <div className="min-w-0 flex-1 space-y-1">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href={`/items/${c.item_id}`} className="text-lg font-semibold text-slate-900 decoration-2 underline-offset-4 hover:underline">{c.item_title}</Link>
+          <Link href={`/items/${c.item_id}`} className="text-lg font-medium text-slate-900 decoration-2 underline-offset-4 hover:underline">{c.item_title}</Link>
         </div>
         <p className="text-sm text-slate-600">{th(c.item_location)} · ส่งเมื่อ {new Date(c.created_at).toLocaleDateString("th-TH", { dateStyle: "medium" })}</p>
         {c.status === "rejected" && !c.verified && <p className="text-sm text-slate-600">ตอบคำถามยืนยันไม่ถูกต้อง</p>}
         {c.status === "approved" && c.pickup_code && (
-          <div className="mt-3 max-w-md overflow-hidden rounded-lg bg-navy p-5 text-white">
+          <div className="mt-3 max-w-md rounded-lg bg-slate-100 p-6 text-slate-900">
             <p>ไปรับที่<b>ห้องปกครอง</b> แสดงรหัสนี้กับบัตรนักเรียน</p>
-            <p className="mt-1 text-5xl font-semibold tracking-[0.12em]" aria-label={`รหัสรับของ ${c.pickup_code.split("").join(" ")}`}>{c.pickup_code}</p>
+            <p className="mt-1 text-5xl font-medium tracking-[0.12em]" aria-label={`รหัสรับของ ${c.pickup_code.split("").join(" ")}`}>{c.pickup_code}</p>
           </div>
         )}
         {c.status === "approved" && c.finder_email && (
-          <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900">
+          <p className="rounded-lg bg-slate-50 p-3 text-sm text-slate-900">
             ติดต่อ {c.finder_name || "ผู้พบ"} เพื่อนัดรับของที่ <a href={`mailto:${c.finder_email}`} className="font-medium underline">{c.finder_email}</a>
             {" "}นัดเจอในที่สาธารณะในโรงเรียน เช่น ห้องธุรการ
           </p>

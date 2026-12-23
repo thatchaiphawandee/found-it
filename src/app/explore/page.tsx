@@ -25,9 +25,9 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
   const pageHref = (p: number) => hrefWith({ page: String(p) });
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       <div>
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">ค้นหาของ</h1>
+        <h1 className="text-4xl font-medium tracking-tight text-slate-900">ค้นหาของ</h1>
         <p className="mt-1 text-slate-600">มีอยู่ {total} รายการ</p>
       </div>
 
@@ -38,7 +38,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
             key={value}
             href={hrefWith({ type: value, page: "" })}
             aria-current={filters.type === value ? "page" : undefined}
-            className={`-mb-px inline-flex min-h-11 items-center border-b-4 border-transparent text-lg font-medium text-slate-600 hover:text-slate-900 aria-[current=page]:text-slate-900 ${value === "found" ? "aria-[current=page]:border-school-blue" : value === "lost" ? "aria-[current=page]:border-school-pink" : "aria-[current=page]:border-slate-900"}`}
+            className={`-mb-px inline-flex min-h-11 items-center border-b border-transparent text-slate-500 hover:text-slate-900 aria-[current=page]:border-slate-900 aria-[current=page]:text-slate-900`}
           >
             {label}
           </Link>
@@ -50,7 +50,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
         <div className="flex gap-2">
           <label htmlFor="q" className="sr-only">คำค้นหา</label>
           <input id="q" name="q" defaultValue={filters.q} className="input h-12 text-lg" placeholder="เช่น กระบอกน้ำ หูฟัง" />
-          <button className="btn h-12 bg-navy px-5 text-base text-white hover:bg-[#22356b]" type="submit">
+          <button className="btn-primary h-12 px-5 text-base" type="submit">
             <Search className="size-5" aria-hidden /><span className="sr-only sm:not-sr-only">ค้นหา</span>
           </button>
         </div>
@@ -58,7 +58,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
         <details open={advanced > 0} className="group">
           <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 text-sm font-medium text-slate-700 [&::-webkit-details-marker]:hidden">
             <SlidersHorizontal className="size-4" aria-hidden />
-            ตัวกรองเพิ่ม{advanced > 0 && <span className="font-semibold text-pink-800">{advanced}</span>}
+            ตัวกรองเพิ่ม{advanced > 0 && <span className="font-medium text-slate-900">{advanced}</span>}
             <ChevronDown className="size-4 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden />
           </summary>
           <div className="grid gap-3 pt-2 sm:grid-cols-3">
@@ -73,7 +73,7 @@ export default async function ExplorePage({ searchParams }: PageProps<"/explore"
         </details>
       </form>
 
-      <ItemGrid items={items} empty={<>ไม่พบของที่ตรงกับตัวกรอง <Link href="/report" className="font-medium text-accent hover:underline">แจ้งของ</Link></>} />
+      <ItemGrid items={items} empty={<>ไม่พบของที่ตรงกับตัวกรอง <Link href="/report" className="font-medium underline underline-offset-4">แจ้งของ</Link></>} />
 
       {pages > 1 && (
         <nav aria-label="หน้า" className="flex items-center justify-center gap-3 text-sm">

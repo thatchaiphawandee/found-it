@@ -17,7 +17,7 @@ export default async function ProfilePage() {
   return (
     <div className="mx-auto max-w-2xl space-y-8">
       <header>
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">{user.full_name || "ยังไม่ได้ตั้งชื่อ"}</h1>
+        <h1 className="text-4xl font-medium tracking-tight text-slate-900">{user.full_name || "ยังไม่ได้ตั้งชื่อ"}</h1>
         <p className="mt-1 break-all text-slate-600">{user.email}</p>
         <p className="mt-1 text-sm text-slate-600">
           {isAdmin ? "ผู้ดูแลระบบ" : "นักเรียน/บุคลากร"} สมาชิกตั้งแต่ {new Date(user.created_at).toLocaleDateString("th-TH", { dateStyle: "long" })}
@@ -33,7 +33,7 @@ export default async function ProfilePage() {
       {/* Edit */}
       <section className="space-y-4 pt-4">
         <div>
-          <h2 className="text-xl font-semibold text-slate-900">ข้อมูลของฉัน</h2>
+          <h2 className="text-xl font-medium text-slate-900">ข้อมูลของฉัน</h2>
           <p className="mt-1 text-sm text-slate-600">ผู้พบหรือผู้ขอรับของจะเห็นชื่อนี้</p>
         </div>
         <ProfileForm fullName={user.full_name} />
@@ -49,7 +49,7 @@ function Tally(props: { href: string; value: number; label: string }) {
   return (
     <Link href={props.href} className="group flex items-baseline justify-between py-4 focus-visible:outline-2 focus-visible:outline-accent">
       <span className="text-lg text-slate-900 decoration-2 underline-offset-4 group-hover:underline">{props.label}</span>
-      <span className="text-2xl font-semibold tabular-nums text-slate-900">{props.value.toLocaleString("th-TH")}</span>
+      <span className="text-2xl font-medium tabular-nums text-slate-900">{props.value.toLocaleString("th-TH")}</span>
     </Link>
   );
 }

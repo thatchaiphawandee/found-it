@@ -7,7 +7,7 @@ import { RotateCcw } from "lucide-react";
 export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
     <div className="flex flex-col items-start gap-4 py-16">
-      <h1 className="text-4xl font-semibold text-slate-900">เกิดข้อผิดพลาด</h1>
+      <h1 className="text-4xl font-medium text-slate-900">เกิดข้อผิดพลาด</h1>
       <p className="text-slate-600">ระบบขัดข้องชั่วคราว ลองใหม่อีกครั้ง หากยังไม่ได้ กรุณาติดต่อผู้ดูแลระบบ</p>
       <button onClick={reset} className="btn-primary"><RotateCcw className="size-4" aria-hidden />ลองใหม่</button>
     </div>

@@ -15,7 +15,7 @@ export default async function EditItemPage({ params }: PageProps<"/items/[id]/ed
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <h1 className="text-4xl font-semibold tracking-tight text-slate-900">แก้ไขรายงาน</h1>
+      <h1 className="text-4xl font-medium tracking-tight text-slate-900">แก้ไขรายงาน</h1>
       <ReportForm defaultType={item.type} today={new Date().toISOString().slice(0, 10)} item={item} />
     </div>
   );

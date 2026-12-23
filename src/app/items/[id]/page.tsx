@@ -35,7 +35,7 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
 
   return (
     <div className="space-y-12">
-      <Link href="/explore" className="-mb-8 -mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium text-accent hover:underline">
+      <Link href="/explore" className="-mb-8 -mt-3 inline-flex min-h-11 items-center gap-1 text-sm font-medium underline underline-offset-4">
         <ArrowLeft className="size-4" aria-hidden /> กลับไปหน้าค้นหา
       </Link>
       {typeof error === "string" && <p role="alert" className="rounded-lg bg-red-50 p-4 text-sm text-red-800">{error}</p>}
@@ -45,7 +45,7 @@ export default async function ItemPage({ params, searchParams }: PageProps<"/ite
         <div className="space-y-6">
           <div className="space-y-3">
             <p className="flex items-center gap-3 text-sm font-medium text-slate-700"><TypeBadge type={item.type} />{statusText(item)}</p>
-            <h1 className="text-balance text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900">{item.title}</h1>
+            <h1 className="text-balance text-4xl sm:text-5xl font-medium tracking-tight text-slate-900">{item.title}</h1>
             {item.description && <p className="whitespace-pre-line text-lg text-slate-700">{item.description}</p>}
           </div>
           <dl className="rows">

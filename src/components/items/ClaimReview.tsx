@@ -15,7 +15,7 @@ export function ClaimReview({ itemId, claims }: { itemId: string; claims: ItemCl
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-slate-900">คำขอรับของ</h2>
+        <h2 className="text-xl font-medium text-slate-900">คำขอรับของ</h2>
         <p className="mt-1 text-sm text-slate-600">
           ทุกคำขอด้านล่างตอบคำถามยืนยันถูกแล้ว แต่คำตอบถูกไม่ได้พิสูจน์ตัวตน 100%
           ลองถามรายละเอียดเพิ่มก่อนส่งของคืน
@@ -34,7 +34,7 @@ export function ClaimReview({ itemId, claims }: { itemId: string; claims: ItemCl
             {c.message && <p className="whitespace-pre-line text-sm text-slate-700">“{c.message}”</p>}
             <p className="text-xs text-slate-500">ส่งเมื่อ {when(c.created_at)}</p>
             {c.claimant_email && (
-              <p className="rounded-lg bg-sky-50 p-3 text-sm text-sky-900">
+              <p className="rounded-lg bg-slate-50 p-3 text-sm text-slate-900">
                 ติดต่อนัดส่งของได้ที่ <a href={`mailto:${c.claimant_email}`} className="font-medium underline">{c.claimant_email}</a>
               </p>
             )}

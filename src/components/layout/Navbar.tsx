@@ -19,18 +19,15 @@ export async function Navbar() {
   ];
 
   return (
-    <header className="print:hidden sticky top-0 z-40 bg-surface">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3 sm:gap-x-6 sm:px-6">
+    <header className="print:hidden sticky top-0 z-40 bg-ground">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-4 sm:gap-x-6 sm:px-6">
         <Link href="/" className="flex items-center gap-2.5 text-slate-900">
-          <TagMark className="size-9" />
-          <span className="leading-tight">
-            <span className="block text-lg font-semibold tracking-wide">FOUND IT</span>
-            <span className="block text-xs font-normal text-slate-600">สวนกุหลาบวิทยาลัย ธนบุรี</span>
-          </span>
+          <TagMark className="size-7" />
+          <span className="text-lg font-medium">FOUND IT</span>
         </Link>
         <nav aria-label="เมนูหลัก" className="order-3 flex w-full gap-1 overflow-x-auto [scrollbar-width:none] lg:order-none lg:w-auto">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900">
+            <Link key={l.href} href={l.href} className="whitespace-nowrap rounded-xl px-3 py-2 text-sm text-slate-600 transition-colors hover:text-slate-900">
               {l.label}
             </Link>
           ))}
@@ -42,7 +39,7 @@ export async function Navbar() {
               <Link href="/notifications" className="relative rounded-xl p-2 text-slate-600 transition-colors hover:bg-slate-100" aria-label={unread ? `การแจ้งเตือน ยังไม่ได้อ่าน ${unread} รายการ` : "การแจ้งเตือน"}>
                 <Bell className="size-5" aria-hidden />
                 {unread > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-semibold text-white">{unread > 9 ? "9+" : unread}</span>
+                  <span className="absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-medium text-white">{unread > 9 ? "9+" : unread}</span>
                 )}
               </Link>
               <Link href="/profile" className="flex items-center gap-1 rounded-xl p-2 text-sm text-slate-600 transition-colors hover:bg-slate-100" aria-label="โปรไฟล์">
@@ -50,21 +47,16 @@ export async function Navbar() {
                 <span className="hidden max-w-32 truncate sm:inline">{user.full_name || user.email}</span>
               </Link>
               <form action={signOut}>
-                <button className="btn-secondary px-3 sm:px-4" type="submit" aria-label="ออกจากระบบ">
+                <button className="btn px-3 text-slate-600 hover:text-slate-900" type="submit" aria-label="ออกจากระบบ">
                   <LogOut className="size-4" aria-hidden /><span className="hidden sm:inline">ออกจากระบบ</span>
                 </button>
               </form>
             </>
           ) : (
-            <>
-              <Link href="/login" className="btn-secondary">เข้าสู่ระบบ</Link>
-              {/* Phones: sign-up is one tap away on the login page, so the bar stays one line */}
-              <Link href="/register" className="btn-primary hidden sm:inline-flex">สมัครสมาชิก</Link>
-            </>
+            <Link href="/login" className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-slate-900 underline-offset-4 hover:underline">เข้าสู่ระบบ</Link>
           )}
         </div>
       </div>
-      <div className="h-px bg-slate-200 md:flag md:h-1" aria-hidden />
     </header>
   );
 }

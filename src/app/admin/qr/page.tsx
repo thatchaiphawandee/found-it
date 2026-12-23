@@ -12,8 +12,8 @@ export default async function OfficeQrPage() {
   await requireAdmin();
   return (
     <div className="mx-auto max-w-xl space-y-6 text-center print:max-w-none">
-      <div className="space-y-6 overflow-hidden rounded-lg border border-slate-300 pb-8 [print-color-adjust:exact]">
-        <h1 className="flag px-6 py-10 text-5xl font-semibold leading-tight text-white">เจอของ?<br />สแกนตรงนี้ก่อนวางของ</h1>
+      <div className="space-y-8 rounded-lg border border-slate-200 pb-10 print:border-0">
+        <h1 className="px-6 pt-12 text-5xl font-medium leading-tight text-slate-900">เจอของ?<br />สแกนตรงนี้ก่อนวางของ</h1>
         {/* eslint-disable-next-line @next/next/no-img-element -- plain SVG file; next/image adds nothing here */}
         <img src="/office-qr.svg" alt="QR เปิดฟอร์มแจ้งพบของที่ห้องปกครอง" className="mx-auto size-72 bg-white p-2" />
         <ol className="mx-auto max-w-sm space-y-2 px-4 text-left text-lg text-slate-700">

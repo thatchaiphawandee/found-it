@@ -14,7 +14,7 @@ export default async function ReportPage({ searchParams }: PageProps<"/report">)
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
-        <h1 className="text-4xl font-semibold tracking-tight text-slate-900">แจ้งของหายหรือพบของ</h1>
+        <h1 className="text-4xl font-medium tracking-tight text-slate-900">แจ้งของหายหรือพบของ</h1>
         <p className="mt-1 text-slate-600">ยิ่งให้รายละเอียดชัด ระบบยิ่งจับคู่ได้แม่น</p>
       </div>
       <ReportForm defaultType={type === "found" ? "found" : "lost"} today={today} atOffice={atOffice} />

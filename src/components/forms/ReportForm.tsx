@@ -44,7 +44,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
           <legend className="label">เกิดอะไรขึ้น?</legend>
           <div className="grid grid-cols-2 overflow-hidden rounded-lg border border-slate-300">
             {(["lost", "found"] as const).map((t) => (
-              <label key={t} className={`cursor-pointer px-4 py-4 text-center text-lg font-semibold transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-accent ${type === t ? (t === "found" ? "bg-blue text-white" : "bg-brand text-white") : "bg-surface text-slate-600 hover:bg-slate-50"}`}>
+              <label key={t} className={`cursor-pointer px-4 py-3 text-center text-base font-medium transition-colors duration-200 has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-4 has-[:focus-visible]:outline-accent ${type === t ? "bg-slate-900 text-ground" : "bg-surface text-slate-600 hover:bg-slate-50"}`}>
                 <input type="radio" name="type" value={t} checked={type === t} onChange={() => setType(t)} className="sr-only" />
                 {t === "lost" ? "ฉันทำของหาย" : "ฉันพบของ"}
               </label>
@@ -90,8 +90,8 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       )}
 
       {type === "found" && !item && (
-        <fieldset className="space-y-4 rounded-lg bg-sky-50 p-5 sm:p-6">
-          <legend className="float-left mb-4 w-full text-xl font-semibold text-slate-900 [&+*]:clear-both">
+        <fieldset className="space-y-4 rounded-lg bg-slate-50 p-5 sm:p-6">
+          <legend className="float-left mb-4 w-full text-xl font-medium text-slate-900 [&+*]:clear-both">
             คำถามยืนยันความเป็นเจ้าของ
           </legend>
           <p className="text-sm text-slate-700">
@@ -117,7 +117,7 @@ export function ReportForm({ defaultType, today, item, atOffice = false }: { def
       )}
 
       {state?.error && <p role="alert" className="text-sm text-red-700">{state.error}</p>}
-      <button type="submit" className={`${type === "found" ? "btn-blue" : "btn-primary"} h-12 w-full px-8 text-base sm:w-auto`} disabled={pending || photo.busy}>
+      <button type="submit" className={`btn-primary h-12 w-full px-8 text-base sm:w-auto`} disabled={pending || photo.busy}>
         {pending ? "กำลังบันทึก…" : item ? "บันทึกการแก้ไข" : "ส่งรายงาน"}
       </button>
     </form>

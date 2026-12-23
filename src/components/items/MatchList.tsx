@@ -5,8 +5,8 @@ import type { Item } from "@/types/database";
 import { ItemImage, formatDate } from "./ItemCard";
 
 const LEVEL: Record<MatchLevel, { text: string; className: string }> = {
-  strong: { text: "ตรงกันมาก", className: "bg-emerald-100 text-emerald-900" },
-  possible: { text: "อาจตรงกัน", className: "bg-sky-100 text-sky-900" },
+  strong: { text: "ตรงกันมาก", className: "bg-slate-100 text-slate-900" },
+  possible: { text: "อาจตรงกัน", className: "bg-slate-100 text-slate-900" },
   low: { text: "ใกล้เคียงน้อย", className: "bg-slate-100 text-slate-700" },
 };
 
@@ -16,7 +16,7 @@ export function MatchList({ matches, forType }: { matches: Match<Item>[]; forTyp
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-xl font-semibold text-slate-900">
+        <h2 className="text-xl font-medium text-slate-900">
           {forType === "lost" ? "ของที่พบซึ่งอาจเป็นของคุณ" : "รายงานของหายที่อาจตรงกัน"}
         </h2>
         <p className="mt-1 text-sm text-slate-600">
@@ -34,9 +34,9 @@ export function MatchList({ matches, forType }: { matches: Match<Item>[]; forTyp
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <span className={`chip ${LEVEL[level].className}`}>{LEVEL[level].text}</span>
-                    <span className="text-sm font-semibold text-slate-700">ตรงกัน {score}%</span>
+                    <span className="text-sm font-medium text-slate-700">ตรงกัน {score}%</span>
                   </div>
-                  <p className="truncate font-semibold text-slate-900 decoration-2 underline-offset-4 group-hover:underline">{item.title}</p>
+                  <p className="truncate font-medium text-slate-900 decoration-2 underline-offset-4 group-hover:underline">{item.title}</p>
                   <p className="text-xs text-slate-500">{th(item.location)} · {formatDate(item.event_date)}</p>
                   {reasons.length > 0 && <p className="text-xs text-slate-500">ตรงกัน: {reasons.map((r) => REASON[r]).join(", ")}</p>}
                 </div>

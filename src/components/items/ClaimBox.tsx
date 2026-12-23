@@ -9,13 +9,13 @@ export function ClaimBox({ itemId, question, attemptsLeft }: { itemId: string; q
   const [state, action, pending] = useActionState(submitClaim, undefined);
 
   if (state?.message) {
-    return <p role="status" className="rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">{state.message}</p>;
+    return <p role="status" className="rounded-xl bg-slate-50 p-4 text-sm text-slate-900">{state.message}</p>;
   }
 
   return (
-    <form action={action} className="space-y-4 rounded-lg bg-sky-50 p-5">
+    <form action={action} className="space-y-4 rounded-lg bg-slate-50 p-5">
       <input type="hidden" name="item_id" value={itemId} />
-      <h2 className="text-xl font-semibold text-slate-900">
+      <h2 className="text-xl font-medium text-slate-900">
         นี่คือของของฉัน
       </h2>
       <p className="text-sm text-slate-700">ตอบคำถามที่ผู้พบตั้งไว้ ถ้าตอบถูก ผู้พบจะได้รับคำขอของคุณเพื่อตรวจสอบ</p>

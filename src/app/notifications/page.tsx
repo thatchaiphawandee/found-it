@@ -19,7 +19,7 @@ export default async function NotificationsPage() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight text-slate-900">การแจ้งเตือน</h1>
+          <h1 className="text-4xl font-medium tracking-tight text-slate-900">การแจ้งเตือน</h1>
         </div>
         {unread && (
           <form action={markAllRead}>
@@ -41,7 +41,7 @@ export default async function NotificationsPage() {
                 <input type="hidden" name="link" value={n.link ?? ""} />
                 <button className={"w-full py-4 text-left hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-accent"}>
                   <span className="flex items-start justify-between gap-3">
-                    <span className={n.is_read ? "text-slate-700" : "font-semibold text-slate-900"}>
+                    <span className={n.is_read ? "text-slate-700" : "font-medium text-slate-900"}>
                       {!n.is_read && <span className="chip mr-2 bg-brand text-white">ใหม่</span>}
                       {n.title}
                     </span>
