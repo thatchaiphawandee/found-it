@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ItemGrid, ItemImage, ItemRow } from "@/components/items/ItemCard";
+import { ItemGrid, ItemImage } from "@/components/items/ItemCard";
 import { th } from "@/lib/constants";
 import { getRecentItems, getStats } from "@/lib/items";
 import type { Item } from "@/types/database";
@@ -10,7 +10,7 @@ const LINK = "inline-flex min-h-11 items-center text-accent underline-offset-4 h
 const SHORTCUTS = ["Wallet", "Keys", "Phone", "Bottle", "Bag", "Clothing"];
 
 export default async function HomePage() {
-  const [stats, lost, found] = await Promise.all([getStats(), getRecentItems("lost", 6), getRecentItems("found", 4)]);
+  const [stats, lost, found] = await Promise.all([getStats(), getRecentItems("lost", 4), getRecentItems("found", 4)]);
 
   return (
     <div className="space-y-20 sm:space-y-24">
@@ -48,9 +48,7 @@ export default async function HomePage() {
 
       <section aria-labelledby="lost">
         <Heading id="lost" title="กำลังตามหา" href={lost.length > 0 ? "/explore?type=lost" : undefined} />
-        {lost.length > 0
-          ? <ul className="grid border-t border-slate-200 lg:grid-cols-2 lg:gap-x-14 [&>li]:border-b [&>li]:border-slate-200">{lost.map((it) => <ItemRow key={it.id} item={it} />)}</ul>
-          : <p className="text-slate-600">ตอนนี้ยังไม่มีใครแจ้งของหาย</p>}
+        <ItemGrid items={lost} empty="ตอนนี้ยังไม่มีใครแจ้งของหาย" />
       </section>
 
       <section aria-labelledby="how">
