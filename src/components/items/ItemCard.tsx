@@ -126,7 +126,7 @@ export function ItemRow({ item, note, children }: { item: Item; note?: React.Rea
 export function ItemGrid({ items, empty }: { items: Item[]; empty: React.ReactNode }) {
   if (items.length === 0) return <p className="border-y border-slate-200 py-8 text-slate-600">{empty}</p>;
   return (
-    <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-14 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 sm:gap-y-10 lg:grid-cols-4">
       {items.map((item) => <ItemCard key={item.id} item={item} />)}
     </div>
   );

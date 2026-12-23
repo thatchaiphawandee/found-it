@@ -31,10 +31,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           ข้ามไปยังเนื้อหา
         </a>
         <Navbar />
-        <main id="main" className="flex-1 py-10 sm:py-14">
+        <main id="main" className="flex-1 py-8 sm:py-10">
           {children}
         </main>
-        <footer className="print:hidden mt-24">
+        <footer className="print:hidden mt-12 border-t border-slate-200">
           <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <div className="flex items-center gap-3">
               <TagMark className="size-8" />

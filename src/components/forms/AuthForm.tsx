@@ -9,7 +9,7 @@ export function AuthForm({ mode, next, domain }: { mode: "login" | "register"; n
   const [state, action, pending] = useActionState(isLogin ? signIn : signUp, undefined);
 
   return (
-    <div className="mx-auto w-full max-w-sm">
+    <div className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 p-6 sm:p-10">
       <h1 className="text-4xl font-medium tracking-tight text-slate-900">{isLogin ? "เข้าสู่ระบบ" : "สร้างบัญชี"}</h1>
       <p className="mt-1 text-slate-600">
         {isLogin ? "ใช้อีเมลที่สมัครไว้" : domain ? `ใช้อีเมลโรงเรียน @${domain}` : "ใช้อีเมลของโรงเรียน"}
